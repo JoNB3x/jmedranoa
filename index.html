@@ -264,9 +264,10 @@
       /* Globo de diálogo 8-bit estilo Zelda/NES */
       .retro-hint {
         font-family: "Press Start 2P", monospace;
-        font-size: 9.5px;
-        line-height: 1.7;
+        font-size: 11px;
+        line-height: 1.75;
         letter-spacing: 0.02em;
+        max-width: min(88vw, 300px);
         background: #080a0f;
         color: #fff3e6;
         border: 2px solid var(--primary-color);
@@ -277,6 +278,12 @@
         opacity: 0;
         transform: translateY(-4px) scale(0.96);
         transition: opacity 0.18s ease, transform 0.18s ease;
+      }
+
+      @media (min-width: 640px) {
+        .retro-hint {
+          font-size: 10.5px;
+        }
       }
 
       .retro-hint.visible {
@@ -477,29 +484,38 @@
       .egg-hover-pill {
         position: absolute;
         left: 50%;
-        bottom: -24px;
+        bottom: -27px;
         transform: translateX(-50%) translateY(-4px);
         opacity: 0;
         pointer-events: none;
         white-space: nowrap;
         font-family: "Press Start 2P", monospace;
-        font-size: 7.5px;
+        font-size: 9.5px;
         letter-spacing: 0.04em;
         color: #ff9866;
-        background: rgba(8, 10, 15, 0.94);
-        border: 1px solid rgba(255, 79, 0, 0.65);
-        padding: 3px 7px;
+        background: rgba(8, 10, 15, 0.95);
+        border: 1px solid rgba(255, 79, 0, 0.7);
+        padding: 4px 9px;
         border-radius: 9999px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
         transition:
           opacity 0.2s ease,
-          transform 0.2s ease;
+          transform 0.2s ease,
+          border-color 0.2s ease,
+          color 0.2s ease;
         z-index: 30;
       }
 
-      .egg-avatar-wrap:hover .egg-hover-pill {
+      .egg-avatar-wrap:hover .egg-hover-pill,
+      .egg-hover-pill.is-counting {
         opacity: 1;
         transform: translateX(-50%) translateY(0);
+      }
+
+      .egg-hover-pill.is-counting {
+        color: #ffffff;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 14px rgba(255, 79, 0, 0.45), 0 4px 12px rgba(0, 0, 0, 0.8);
       }
 
       /* Easter Egg #2: Dancing Jesus (deslizamiento lateral derecho) */
@@ -552,7 +568,7 @@
         <!-- Zona Izquierda: Foto de perfil + Marca -->
         <div class="relative flex items-center min-w-0 sm:flex-shrink-0">
           <a class="flex items-center gap-2 sm:gap-3.5 min-w-0 group" href="#">
-            <span class="egg-avatar-wrap" title="×3 ???">
+            <span class="egg-avatar-wrap">
               <img
                 alt="Jhonnathan Medrano"
                 class="w-10 h-10 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full object-cover object-top border-2 border-[var(--primary-color)]/85 group-hover:border-[var(--primary-color)] shadow-[0_0_14px_rgba(255,79,0,0.32)] transition duration-200 flex-shrink-0 bg-[#151a22] cursor-pointer"
@@ -572,7 +588,7 @@
               <span aria-hidden="true" class="egg-badge w-4 h-4 sm:w-5 sm:h-5 text-[8px] sm:text-[9px]">
                 <i class="fa-solid fa-gamepad"></i>
               </span>
-              <span aria-hidden="true" class="egg-hover-pill hidden sm:inline-block">3x ???</span>
+              <span aria-hidden="true" class="egg-hover-pill" id="headerEggPill">3x ???</span>
             </span>
             <div class="flex flex-col min-w-0">
               <span
@@ -787,7 +803,7 @@
           <span class="text-[var(--primary-color)]" data-i18n="hero.title2">Electrónica &amp; Hardware</span>
         </h1>
         <p class="text-lg sm:text-xl md:text-2xl text-gray-200 mb-10 max-w-3xl mx-auto font-normal leading-relaxed" data-i18n="hero.desc">
-          Tecnico en rastreo satelital Wialon para flotas pesadas y contratistas petroleras, diagnóstico electrónico, infraestructura IT / CCTV y mantenimiento de hardware arcade.
+          Técnico en rastreo satelital Wialon para flotas pesadas y contratistas petroleras, diagnóstico electrónico, infraestructura IT / CCTV y mantenimiento de hardware arcade.
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <a
@@ -1260,7 +1276,7 @@
           class="max-w-4xl mx-auto bg-[rgba(18,22,29,0.92)] p-6 md:p-8 rounded-3xl border border-[var(--primary-color)]/50 shadow-2xl backdrop-blur-md"
         >
           <div class="relative flex justify-center mb-6">
-            <span class="egg-avatar-wrap" title="×3 ???">
+            <span class="egg-avatar-wrap">
               <img
                 alt="Jhonnathan Medrano"
                 class="w-32 h-32 md:w-36 md:h-36 rounded-full border-2 border-[var(--primary-color)] shadow-[0_0_24px_rgba(255,79,0,0.28)] object-cover object-top bg-[#151a22] cursor-pointer select-none transition duration-200"
@@ -1283,12 +1299,12 @@
               <span aria-hidden="true" class="egg-badge w-7 h-7 text-xs">
                 <i class="fa-solid fa-wand-magic-sparkles"></i>
               </span>
-              <span aria-hidden="true" class="egg-hover-pill">3x ???</span>
+              <span aria-hidden="true" class="egg-hover-pill" id="aboutEggPill">3x ???</span>
             </span>
             <!-- Pista 8-bit oculta (1er y 2do clic en la foto de Sobre Mí) -->
             <div
               aria-live="polite"
-              class="retro-hint absolute -top-12 left-1/2 -translate-x-1/2 z-30 px-3.5 py-2 rounded-sm hidden"
+              class="retro-hint absolute -top-16 sm:-top-14 left-1/2 -translate-x-1/2 z-30 px-4 py-2.5 rounded-sm hidden w-max"
               id="aboutRetroHint"
               role="status"
             ></div>
@@ -2279,6 +2295,8 @@
         const TARGET_VOLUME = 0.3;
         let fadeTimer = null;
         let userMuted = false;
+        let eggSuspended = false;
+        let shouldResumeAfterEgg = false;
 
         function updateUI(isPlaying) {
           btn.setAttribute("aria-pressed", String(isPlaying));
@@ -2308,11 +2326,16 @@
         }
 
         function startAudio() {
-          if (userMuted) return;
+          if (userMuted || eggSuspended) return;
           const playPromise = audio.play();
           if (playPromise && typeof playPromise.then === "function") {
             playPromise
               .then(() => {
+                if (eggSuspended) {
+                  audio.pause();
+                  updateUI(false);
+                  return;
+                }
                 fadeInVolume();
                 updateUI(true);
                 removeFirstInteractionListeners();
@@ -2325,9 +2348,32 @@
         }
 
         function handleFirstInteraction(e) {
-          if (btn.contains(e.target)) return;
+          if (btn.contains(e.target) || eggSuspended) return;
           startAudio();
         }
+
+        window.__bgAudioCtrl = {
+          suspend() {
+            if (!eggSuspended) {
+              shouldResumeAfterEgg = !audio.paused && !userMuted;
+            }
+            eggSuspended = true;
+            clearInterval(fadeTimer);
+            if (!audio.paused) {
+              audio.pause();
+            }
+            updateUI(false);
+          },
+          resume() {
+            eggSuspended = false;
+            if (shouldResumeAfterEgg && !userMuted) {
+              shouldResumeAfterEgg = false;
+              startAudio();
+            } else {
+              shouldResumeAfterEgg = false;
+            }
+          },
+        };
 
         function removeFirstInteractionListeners() {
           document.removeEventListener("click", handleFirstInteraction);
@@ -2371,7 +2417,7 @@
 
       const i18nDict = {
         es: {
-          "brand.subtitle": "Electrónica · Arcade · GPS",
+          "brand.subtitle": "Electrónica · Arcade · GPS · AI Consultant",
           "nav.services": "Servicios",
           "nav.portfolio": "Portafolio",
           "nav.about": "Sobre Mí",
@@ -2382,7 +2428,7 @@
           "hero.title1": "Telemetría GPS,",
           "hero.title2": "Electrónica & Hardware",
           "hero.desc":
-            "Especialista en rastreo satelital Wialon para flotas pesadas y contratistas petroleras, diagnóstico electrónico a nivel de componentes, infraestructura IT/CCTV y mantenimiento de hardware arcade.",
+            "Técnico en rastreo satelital Wialon para flotas pesadas y contratistas petroleras, diagnóstico electrónico, infraestructura IT / CCTV y mantenimiento de hardware arcade.",
           "hero.cta1": "Ver Portafolio & Galería",
           "hero.cta2": "Contactar ahora",
           "services.eyebrow": "Especialidades & Diagnóstico Industrial",
@@ -2459,7 +2505,7 @@
           "footer.top": "Volver arriba",
         },
         en: {
-          "brand.subtitle": "Electronics · Arcade · GPS",
+          "brand.subtitle": "Electronics · Arcade · GPS · AI Consultant",
           "nav.services": "Services",
           "nav.portfolio": "Portfolio",
           "nav.about": "About Me",
@@ -2470,7 +2516,7 @@
           "hero.title1": "GPS Telemetry,",
           "hero.title2": "Electronics & Hardware",
           "hero.desc":
-            "Specialist in Wialon satellite tracking for heavy fleets and Oil & Gas contractors, component-level electronics diagnostics, IT/CCTV infrastructure, and arcade hardware maintenance.",
+            "Technician in Wialon satellite tracking for heavy fleets and Oil & Gas contractors, electronics diagnostics, IT / CCTV infrastructure, and arcade hardware maintenance.",
           "hero.cta1": "View Portfolio & Gallery",
           "hero.cta2": "Contact Now",
           "services.eyebrow": "Specialties & Industrial Diagnostics",
@@ -3596,8 +3642,15 @@
 
         // Triple clic en la foto de perfil del header con mensajes 8-bit estilo Zelda
         const retroHint = document.getElementById("avatarRetroHint");
+        const headerEggPill = document.getElementById("headerEggPill");
         let avatarClicks = 0;
         let avatarTimer = null;
+
+        function updateHeaderPill(remaining) {
+          if (!headerEggPill) return;
+          headerEggPill.textContent = remaining + "x ???";
+          headerEggPill.classList.toggle("is-counting", remaining < 3);
+        }
 
         function hideRetroHint() {
           if (!retroHint) return;
@@ -3622,7 +3675,7 @@
           } else {
             retroHint.style.right = "auto";
             retroHint.style.left = Math.max(10, Math.round(rect.left)) + "px";
-            retroHint.style.top = Math.round(rect.bottom + 10) + "px";
+            retroHint.style.top = Math.round(rect.bottom + 34) + "px";
           }
 
           requestAnimationFrame(() => retroHint.classList.add("visible"));
@@ -3638,21 +3691,26 @@
           setTimeout(() => avatar.classList.remove("scale-105", "ring-2", "ring-[var(--primary-color)]"), 160);
 
           if (avatarClicks === 1) {
+            updateHeaderPill(2);
             showRetroHint("It's dangerous\nto go alone...");
             playTone(523, 0.08, "square", 659, 0.045);
             avatarTimer = setTimeout(() => {
               avatarClicks = 0;
+              updateHeaderPill(3);
               hideRetroHint();
             }, 3000);
           } else if (avatarClicks === 2) {
+            updateHeaderPill(1);
             showRetroHint("Press one\nmore time!");
             playTone(659, 0.09, "square", 880, 0.05);
             avatarTimer = setTimeout(() => {
               avatarClicks = 0;
+              updateHeaderPill(3);
               hideRetroHint();
             }, 3000);
           } else if (avatarClicks >= 3) {
             avatarClicks = 0;
+            updateHeaderPill(3);
             hideRetroHint();
             playTone(880, 0.14, "square", 1175, 0.06);
             openInvaders();
@@ -4169,6 +4227,7 @@
       document.addEventListener("DOMContentLoaded", function () {
         const aboutAvatar = document.getElementById("aboutAvatar");
         const aboutHint = document.getElementById("aboutRetroHint");
+        const aboutEggPill = document.getElementById("aboutEggPill");
         const eggWrap = document.getElementById("sunshineEgg");
         const eggImg = document.getElementById("sunshineGif");
         const eggCloseBtn = document.getElementById("sunshineCloseBtn");
@@ -4179,8 +4238,13 @@
         let clickCount = 0;
         let clickResetTimer = null;
         let hintTimer = null;
-        let savedBgVol = null;
         let chirpCtx = null;
+
+        function updateAboutPill(remaining) {
+          if (!aboutEggPill) return;
+          aboutEggPill.textContent = remaining + "x ???";
+          aboutEggPill.classList.toggle("is-counting", remaining < 3);
+        }
 
         function playMiniChirp(freq1, freq2) {
           try {
@@ -4225,13 +4289,14 @@
         }
 
         function duckBackground(enable) {
+          if (window.__bgAudioCtrl) {
+            if (enable) window.__bgAudioCtrl.suspend();
+            else window.__bgAudioCtrl.resume();
+            return;
+          }
           if (!bgAudio) return;
           if (enable) {
-            if (savedBgVol === null) savedBgVol = bgAudio.volume;
-            if (!bgAudio.paused) bgAudio.volume = Math.min(bgAudio.volume, 0.06);
-          } else if (savedBgVol !== null) {
-            bgAudio.volume = savedBgVol;
-            savedBgVol = null;
+            bgAudio.pause();
           }
         }
 
@@ -4261,18 +4326,22 @@
           clearTimeout(clickResetTimer);
           clickResetTimer = setTimeout(() => {
             clickCount = 0;
+            updateAboutPill(3);
           }, 2600);
 
           const isEn = document.documentElement.lang === "en";
           if (clickCount === 1) {
+            updateAboutPill(2);
             playMiniChirp(440, 554);
             showAboutHint(isEn ? "Feel the\nvibe...?" : "¿Sientes la\nvibra...?");
           } else if (clickCount === 2) {
+            updateAboutPill(1);
             playMiniChirp(554, 740);
             showAboutHint(isEn ? "One more click\nfor a miracle!" : "¡Un clic más\npara el milagro!");
           } else if (clickCount >= 3) {
             clickCount = 0;
             clearTimeout(clickResetTimer);
+            updateAboutPill(3);
             playMiniChirp(740, 988);
             triggerSunshineEgg();
           }
