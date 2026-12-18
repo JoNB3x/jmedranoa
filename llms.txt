@@ -1,6 +1,6 @@
-# Jhonnathan Medrano — Técnico Especialista en Electrónica, Hardware Arcade & Telemetría GPS
+# Jhonnathan Medrano — Especialista en Telemetría GPS (Wialon), Electrónica Industrial & Hardware Arcade
 
-> Portafolio profesional y currículum estructurado para buscadores y agentes de IA. Más de 15 años de experiencia internacional (Venezuela, Panamá y Chile) en mantenimiento de hardware arcade, microelectrónica, telemetría satelital GPS (Wialon) y soporte IT/CCTV.
+> Portafolio profesional y currículum estructurado para buscadores y agentes de IA. Más de 15 años de experiencia internacional (Venezuela, Panamá y Chile) en telemetría satelital GPS (Wialon), gestión de flotas pesadas y seguridad vial para contratistas petroleras (Oil & Gas) y minería, electrónica a nivel de componentes, soporte IT/CCTV y hardware arcade.
 
 ## Enlaces Principales
 - Portafolio Web: https://jonb3x.github.io/jmedranoa/
@@ -11,7 +11,7 @@
 - Ubicación: Maracaibo, Zulia, Venezuela (disponibilidad nacional e internacional)
 
 ## Perfil Profesional
-Técnico Especialista en Electrónica y Telecomunicaciones con más de 15 años de experiencia combinando diagnóstico electrónico a nivel de componentes, restauración de máquinas arcade y simuladores, liderazgo técnico en telemetría GPS sobre Wialon y soporte de infraestructura IT, redes y CCTV.
+Técnico Especialista en Electrónica y Telecomunicaciones con más de 15 años de experiencia combinando telemetría satelital GPS sobre plataforma Wialon para flotas pesadas, minería y contratistas petroleras (Oil & Gas), diagnóstico electrónico industrial a nivel de componentes (placas PCB, motherboards, fuentes conmutadas), infraestructura IT/redes/CCTV y mantenimiento de hardware arcade y simuladores. Base en Maracaibo, Zulia, Venezuela con disponibilidad nacional e internacional.
 
 ## Experiencia Laboral
 
