@@ -340,6 +340,92 @@
         border-radius: 4px;
       }
 
+      /* Selector de empresas (Proyectos Nacionales) */
+      .company-tab {
+        transition:
+          background-color 0.22s ease,
+          border-color 0.22s ease,
+          color 0.22s ease,
+          box-shadow 0.22s ease,
+          transform 0.22s ease;
+      }
+      .company-tab.active {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+        color: #ffffff;
+        box-shadow: 0 0 20px rgba(255, 79, 0, 0.38);
+      }
+
+      /* Animaciones profesionales de cambio de foto en el Modal */
+      @keyframes modalSlideInNext {
+        0% {
+          opacity: 0;
+          transform: translateX(44px) scale(0.975);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0) scale(1);
+        }
+      }
+
+      @keyframes modalSlideInPrev {
+        0% {
+          opacity: 0;
+          transform: translateX(-44px) scale(0.975);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0) scale(1);
+        }
+      }
+
+      @keyframes modalFadeIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.97);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .modal-img-anim {
+        will-change: transform, opacity;
+        transition:
+          transform 0.14s ease-out,
+          opacity 0.14s ease-out;
+      }
+      .modal-img-anim.slide-out-next {
+        opacity: 0;
+        transform: translateX(-32px) scale(0.985);
+      }
+      .modal-img-anim.slide-out-prev {
+        opacity: 0;
+        transform: translateX(32px) scale(0.985);
+      }
+      .modal-img-anim.slide-in-next {
+        animation: modalSlideInNext 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      .modal-img-anim.slide-in-prev {
+        animation: modalSlideInPrev 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      .modal-img-anim.slide-in-fade {
+        animation: modalFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .modal-img-anim,
+        .modal-img-anim.slide-in-next,
+        .modal-img-anim.slide-in-prev,
+        .modal-img-anim.slide-in-fade {
+          animation: none !important;
+          transition: none !important;
+          transform: none !important;
+          opacity: 1 !important;
+        }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         html {
           scroll-behavior: auto;
@@ -875,32 +961,70 @@
 
         <!-- BLOQUE 2: PROYECTOS NACIONALES -->
         <div class="fade-up">
-          <div class="flex items-center gap-4 mb-8 pb-4 border-b border-white/10">
-            <div
-              class="w-12 h-12 rounded-xl bg-[var(--primary-color)]/15 border border-[var(--primary-color)]/60 flex items-center justify-center text-[var(--primary-color)] text-xl"
-            >
-              <i class="fa-solid fa-map-location-dot"></i>
-            </div>
-            <div>
-              <h3 class="text-2xl md:text-3xl font-extrabold text-white flex flex-wrap items-center gap-3">
-                Proyectos Nacionales
-                <span
-                  class="text-xs md:text-sm bg-[var(--primary-color)] text-white px-3 py-1 rounded-md font-mono font-bold tracking-wider"
-                >
-                  6 SEDES
-                </span>
-              </h3>
-              <p class="text-sm md:text-base text-gray-400 mt-1">
-                Cobertura técnica en las principales ciudades del país
-              </p>
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6 pb-4 border-b border-white/10">
+            <div class="flex items-center gap-4">
+              <div
+                class="w-12 h-12 rounded-xl bg-[var(--primary-color)]/15 border border-[var(--primary-color)]/60 flex items-center justify-center text-[var(--primary-color)] text-xl flex-shrink-0"
+              >
+                <i class="fa-solid fa-map-location-dot"></i>
+              </div>
+              <div>
+                <h3 class="text-2xl md:text-3xl font-extrabold text-white flex flex-wrap items-center gap-3">
+                  Proyectos Nacionales
+                  <span
+                    class="text-xs md:text-sm bg-[var(--primary-color)] text-white px-3 py-1 rounded-md font-mono font-bold tracking-wider"
+                  >
+                    2 EMPRESAS · 7 SEDES
+                  </span>
+                </h3>
+                <p class="text-sm md:text-base text-gray-400 mt-1">
+                  Cobertura técnica en las principales ciudades del país
+                </p>
+              </div>
             </div>
           </div>
 
-          <!-- Carrusel CoverFlow suave de 6 Sedes Nacionales -->
+          <!-- Selector de Empresa (filtra las sedes visibles) -->
+          <div class="flex flex-col items-center mb-7">
+            <span class="text-[11px] font-mono uppercase tracking-widest text-gray-400 mb-2.5">
+              Selecciona una empresa para ver sus sedes
+            </span>
+            <div
+              aria-label="Selector de empresa nacional"
+              class="inline-flex flex-wrap justify-center gap-2.5 p-1.5 rounded-2xl bg-black/55 border border-white/10 backdrop-blur-md"
+              id="companyTabs"
+              role="tablist"
+            >
+              <button
+                aria-selected="true"
+                class="company-tab active inline-flex items-center gap-2.5 px-4 md:px-5 py-2.5 rounded-xl border border-transparent text-xs md:text-sm font-bold cursor-pointer"
+                data-company="svm"
+                role="tab"
+                type="button"
+              >
+                <i class="fa-solid fa-gamepad"></i>
+                <span>Super Videomanía C.A.</span>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-black/30">3 sedes</span>
+              </button>
+              <button
+                aria-selected="false"
+                class="company-tab inline-flex items-center gap-2.5 px-4 md:px-5 py-2.5 rounded-xl border border-white/10 bg-white/[0.03] text-gray-300 hover:text-white hover:border-[var(--primary-color)]/60 text-xs md:text-sm font-bold cursor-pointer"
+                data-company="megajuegos"
+                role="tab"
+                type="button"
+              >
+                <i class="fa-solid fa-trophy"></i>
+                <span>Mega Juegos C.A.</span>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-black/40">4 sedes</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Carrusel CoverFlow suave filtrado por empresa -->
           <div class="relative" id="nationalCarousel">
             <!-- Escenario 3D suave -->
             <div class="cf-stage" id="cfStage">
-              <!-- Las 6 tarjetas se renderizan dinámicamente desde nationalBranches -->
+              <!-- Las tarjetas de la empresa activa se renderizan dinámicamente -->
             </div>
 
             <!-- Flechas laterales (escritorio) -->
@@ -1183,17 +1307,32 @@
           </div>
         </div>
 
-        <!-- Visor de Imagen Principal (con soporte swipe táctil) -->
+        <!-- Visor de Imagen Principal (con soporte swipe táctil y animación direccional) -->
         <div
           class="relative flex-1 min-h-[300px] md:min-h-[460px] bg-black flex items-center justify-center overflow-hidden"
           id="modalImageStage"
         >
           <img
             alt="Registro técnico fotográfico"
-            class="max-h-[62vh] w-auto max-w-full object-contain select-none transition-opacity duration-200"
+            class="modal-img-anim max-h-[62vh] w-auto max-w-full object-contain select-none"
             id="modalMainImage"
             src=""
           />
+          <!-- Estado vacío seguro (si se eliminaron todas las fotos de la carpeta) -->
+          <div
+            class="hidden flex-col items-center justify-center text-center px-6 py-10 max-w-md"
+            id="modalEmptyState"
+          >
+            <div
+              class="w-16 h-16 rounded-2xl bg-[var(--primary-color)]/15 border border-[var(--primary-color)]/50 flex items-center justify-center text-[var(--primary-color)] text-2xl mb-4"
+            >
+              <i class="fa-solid fa-folder-open"></i>
+            </div>
+            <h5 class="text-lg font-bold text-white mb-1.5">Galería en preparación</h5>
+            <p class="text-sm text-gray-400 leading-relaxed" id="modalEmptyHint">
+              Esta sede aún no tiene fotografías cargadas.
+            </p>
+          </div>
           <!-- Botones de navegación Anterior / Siguiente -->
           <button
             aria-label="Foto anterior"
@@ -2015,272 +2154,221 @@
         startAudio();
       })();
 
-      // BASE DE DATOS DE FOTOGRAFÍAS POR PROYECTO
+      // BASE DE DATOS DE FOTOGRAFÍAS POR PROYECTO (sincronizada automáticamente con assets/gallery-manifest.json)
+      const knownPhotoCaptions = {
+        "copi.jpg": "Copiloto Virtual con funciones de telemetría.",
+        "copi2.jpeg": "Copiloto Virtual 2.0 integrado anti-intervenciones.",
+        "copi3.jpg": "Instalación de Copiloto Virtual en vehículos pesados.",
+        "copi4.jpeg": "Instalación de GPS en maquinaria pesada.",
+        "epol.jpg": "Certificación técnica de operación bajo condiciones de alta demanda en minería.",
+        "svm1.jpg": "Actualización de software para juegos de carrera Mario Kart.",
+        "svm2.jpg": "Mantenimiento preventivo en sala Super Bikes 2.",
+        "svm3.jpeg": "Software actualizado y construcción de máquinas de baile.",
+        "svm4.jpeg": "Actualización de juego de carreras Cruis'n Blast.",
+        "MJMcy.jpg": "Acondicionamiento y actualización de sala de videojuegos (antes Super Máquinas).",
+        "MJMcy2.jpg": "Modificación de mesa Airhockey Dynamo a una versión con iluminación LED.",
+        "MJMcy3.jpg": "Restauración de máquina de peleas a Ultra Street Fighter IV ACE.",
+        "MJMcy4.jpg": "Restauración y transformación de máquina Alien a Transformers Human Alliance.",
+      };
+
+      function buildCaptionFromFilename(src, project) {
+        const fileName = (src.split("/").pop() || "").trim();
+        if (knownPhotoCaptions[fileName]) return knownPhotoCaptions[fileName];
+        const clean = fileName
+          .replace(/\.[^/.]+$/, "")
+          .replace(/[_-]+/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (!clean || /^[a-z]{0,4}\d+$/i.test(clean) || /^img\s*\d+/i.test(clean)) {
+          return `Registro técnico — ${project.title} (${project.location}).`;
+        }
+        return clean.charAt(0).toUpperCase() + clean.slice(1);
+      }
+
       const galleryData = {
         gametime: {
+          folder: "gametime",
           title: "Game Time Inc.",
           location: "Panamá City (PTY)",
           category: "Internacional",
-          photos: [
-            {
-              src: "assets/img/gametime-1.jpg",
-              fallback: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=80",
-              caption: "Alineación de cabinas arcade e interconexión de red central de simulación.",
-            },
-            {
-              src: "assets/img/gametime-2.jpg",
-              fallback: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80",
-              caption: "Diagnóstico en banco de trabajo de placas de simulación y reemplazo de fuente.",
-            },
-            {
-              src: "assets/img/gametime-3.jpg",
-              fallback: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=1200&q=80",
-              caption: "Calibración de volantes hápticos y microswitches de alto impacto.",
-            },
-            {
-              src: "assets/img/gametime-4.jpg",
-              fallback: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
-              caption: "Optimización de flujo térmico y aislamiento en chasis de procesamiento.",
-            },
-            {
-              src: "assets/img/gametime-5.jpg",
-              fallback: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
-              caption: "Prueba de estrés general y verificación de suministro de voltaje en sala.",
-            },
-            {
-              src: "assets/img/gametime-6.jpg",
-              fallback: "https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=1200&q=80",
-              caption: "Entrega técnica final de la zona de simuladores de carrera.",
-            },
-          ],
+          defaultFallback: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=80",
+          photos: [],
         },
         epol: {
+          folder: "epol",
           title: "Epol Spa",
           location: "Iquique, Chile",
           category: "Internacional",
+          defaultFallback: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
           photos: [
             {
-              src: "assets/img/copi.jpg",
+              src: "assets/img/galerias/epol/copi.jpg",
               fallback: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
-              caption: "Copiloto Virtual con funciones de telemetría.",
+              caption: knownPhotoCaptions["copi.jpg"],
             },
             {
-              src: "assets/img/copi2.jpeg",
+              src: "assets/img/galerias/epol/copi2.jpeg",
               fallback: "https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1200&q=80",
-              caption: "Copiloto Virtual 2.0 integrado anti-intervenciones.",
+              caption: knownPhotoCaptions["copi2.jpeg"],
             },
             {
-              src: "assets/img/copi3.jpg",
+              src: "assets/img/galerias/epol/copi3.jpg",
               fallback: "https://images.unsplash.com/photo-1517420704952-d9f39e95b43e?auto=format&fit=crop&w=1200&q=80",
-              caption: "Instalación de Copiloto Virtual en vehículos pesados.",
+              caption: knownPhotoCaptions["copi3.jpg"],
             },
             {
-              src: "assets/img/copi4.jpeg",
+              src: "assets/img/galerias/epol/copi4.jpeg",
               fallback: "https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=1200&q=80",
-              caption: "Instalación de GPS en maquinaria pesada.",
+              caption: knownPhotoCaptions["copi4.jpeg"],
             },
             {
-              src: "assets/img/epol.jpg",
+              src: "assets/img/galerias/epol/epol.jpg",
               fallback: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
-              caption: "Certificación técnica de operación bajo condiciones de alta demanda en minería.",
+              caption: knownPhotoCaptions["epol.jpg"],
             },
           ],
         },
         "videomania-maracaibo": {
+          folder: "svm-maracaibo",
           title: "Super Videomanía C.A.",
           location: "Maracaibo, Zulia",
           category: "Nacional",
+          defaultFallback: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=80",
           photos: [
             {
-              src: "assets/img/svm2.jpg",
+              src: "assets/img/galerias/svm-maracaibo/svm2.jpg",
               fallback: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=80",
-              caption: "Mantenimiento preventivo en sala Super Bikes 2.",
+              caption: knownPhotoCaptions["svm2.jpg"],
             },
             {
-              src: "assets/img/svm3.jpeg",
+              src: "assets/img/galerias/svm-maracaibo/svm3.jpeg",
               fallback: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80",
-              caption: "Software actualizado y construcción de máquinas de baile.",
+              caption: knownPhotoCaptions["svm3.jpeg"],
             },
             {
-              src: "assets/img/svm4.jpeg",
+              src: "assets/img/galerias/svm-maracaibo/svm4.jpeg",
               fallback: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
-              caption: "Actualización de juego de carreras Cruis'n Blast.",
-            },
-            {
-              src: "assets/img/videomania-mcbo-4.jpg",
-              fallback: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=1200&q=80",
-              caption: "Restauración de palancas Sanwa y pulsadores luminosos.",
-            },
-            {
-              src: "assets/img/videomania-mcbo-5.jpg",
-              fallback: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
-              caption: "Prueba de partida continua y calibración final de audio estéreo.",
+              caption: knownPhotoCaptions["svm4.jpeg"],
             },
           ],
         },
         "videomania-caracas": {
+          folder: "svm-caracas",
           title: "Super Videomanía C.A.",
           location: "Caracas, Distrito Capital",
           category: "Nacional",
+          defaultFallback: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=1200&q=80",
           photos: [
             {
-              src: "assets/img/svm1.jpg",
+              src: "assets/img/galerias/svm-caracas/svm1.jpg",
               fallback: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=1200&q=80",
-              caption: "Actualización de software para juegos de carrera Mario Kart.",
-            },
-            {
-              src: "assets/img/videomania-ccs-2.jpg",
-              fallback: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
-              caption: "Reparación de circuitos decodificadores de audio analógico y digital.",
-            },
-            {
-              src: "assets/img/videomania-ccs-3.jpg",
-              fallback: "https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=1200&q=80",
-              caption: "Lubricación de piñones mecánicos y mantenimiento a motores de retroalimentación.",
-            },
-            {
-              src: "assets/img/videomania-ccs-4.jpg",
-              fallback: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
-              caption: "Reemplazo de tiras LED perimetrales y protecciones térmicas.",
-            },
-            {
-              src: "assets/img/videomania-ccs-5.jpg",
-              fallback: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=80",
-              caption: "Inspección técnica general del área de simulación interactiva.",
+              caption: knownPhotoCaptions["svm1.jpg"],
             },
           ],
         },
         "videomania-valencia": {
+          folder: "svm-valencia",
           title: "Super Videomanía C.A.",
           location: "Valencia, Carabobo",
           category: "Nacional",
-          photos: [
-            {
-              src: "assets/img/videomania-val-1.jpg",
-              fallback: "https://images.unsplash.com/photo-1517420704952-d9f39e95b43e?auto=format&fit=crop&w=1200&q=80",
-              caption: 'Calibración de convergencia, geometría y color en monitores CRT de 29".',
-            },
-            {
-              src: "assets/img/videomania-val-2.jpg",
-              fallback: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
-              caption: "Reemplazo de condensadores electrolíticos en chasis de video.",
-            },
-            {
-              src: "assets/img/videomania-val-3.jpg",
-              fallback: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=80",
-              caption: "Revisión de conexiones JAMMA y supresión de interferencias parásitas.",
-            },
-            {
-              src: "assets/img/videomania-val-4.jpg",
-              fallback: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80",
-              caption: "Ajuste de brillo y balance de blancos para óptima nitidez de imagen.",
-            },
-            {
-              src: "assets/img/videomania-val-5.jpg",
-              fallback: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=1200&q=80",
-              caption: "Comprobación de operatividad continua en gabinetes clásicos restaurados.",
-            },
-          ],
+          defaultFallback: "https://images.unsplash.com/photo-1517420704952-d9f39e95b43e?auto=format&fit=crop&w=1200&q=80",
+          photos: [],
         },
-        "megajuegos-barquisimeto": {
+        "megajuegos-maracaibo": {
+          folder: "megajuegos-maracaibo",
           title: "Mega Juegos C.A.",
-          location: "Barquisimeto, Lara",
+          location: "Maracaibo, Zulia",
           category: "Nacional",
-          photos: [
-            {
-              src: "assets/img/MJlogo.png",
-              fallback: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80",
-              caption: "Instalación y calibración de billeteros multimoneda y validadores de fichas.",
-            },
-            {
-              src: "assets/img/megajuegos-bqto-2.jpg",
-              fallback: "https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1200&q=80",
-              caption: "Sincronización de pulsos digitales y contadores electrónicos de partidas.",
-            },
-            {
-              src: "assets/img/megajuegos-bqto-3.jpg",
-              fallback: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=1200&q=80",
-              caption: "Estandarización de líneas de alimentación con protección contra sobrecorriente.",
-            },
-            {
-              src: "assets/img/megajuegos-bqto-4.jpg",
-              fallback: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
-              caption: "Mantenimiento a sensores ópticos de recuento y placas controladoras.",
-            },
-            {
-              src: "assets/img/megajuegos-bqto-5.jpg",
-              fallback: "https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=1200&q=80",
-              caption: "Inspección final de seguridad operativa y protocolo de entrega.",
-            },
-          ],
-        },
-        "megajuegos-maracay": {
-          title: "Mega Juegos C.A.",
-          location: "Maracay, Aragua",
-          category: "Nacional",
-          photos: [
-            {
-              src: "assets/img/MJlogo.png",
-              fallback: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=80",
-              caption: "Creación de imagen corporativa con nuevo logo y diseño.",
-            },
-            {
-              src: "assets/img/MJMcy.jpg",
-              fallback: "https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=1200&q=80",
-              caption: "Acondicionamiento y actualización de sala de videojuegos (antes Super Máquinas).",
-            },
-            {
-              src: "assets/img/MJMcy2.jpg",
-              fallback: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
-              caption: "Modificación de mesa Airhockey Dynamo a una versión con iluminación LED.",
-            },
-            {
-              src: "assets/img/MJMcy3.jpg",
-              fallback: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80",
-              caption: "Restauración de máquina de peleas a Ultra Street Fighter IV ACE.",
-            },
-            {
-              src: "assets/img/MJMcy4.jpg",
-              fallback: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
-              caption: "Restauración y transformación de máquina Alien a Transformers Human Alliance.",
-            },
-          ],
+          defaultFallback: "assets/img/MJlogo.png",
+          photos: [],
         },
         "megajuegos-barinas": {
+          folder: "megajuegos-barinas",
           title: "Mega Juegos C.A.",
           location: "Barinas, Barinas",
           category: "Nacional",
+          defaultFallback: "assets/img/MJlogo.png",
+          photos: [],
+        },
+        "megajuegos-barquisimeto": {
+          folder: "megajuegos-barquisimeto",
+          title: "Mega Juegos C.A.",
+          location: "Barquisimeto, Lara",
+          category: "Nacional",
+          defaultFallback: "assets/img/MJlogo.png",
+          photos: [],
+        },
+        "megajuegos-maracay": {
+          folder: "megajuegos-maracay",
+          title: "Mega Juegos C.A.",
+          location: "Maracay, Aragua",
+          category: "Nacional",
+          defaultFallback: "assets/img/MJlogo.png",
           photos: [
             {
-              src: "assets/img/MJlogo.png",
-              fallback: "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80",
-              caption: "Inspección de tierras físicas y acondicionamiento contra sobretensiones.",
+              src: "assets/img/galerias/megajuegos-maracay/MJMcy.jpg",
+              fallback: "assets/img/MJlogo.png",
+              caption: knownPhotoCaptions["MJMcy.jpg"],
             },
             {
-              src: "assets/img/megajuegos-bar-2.jpg",
-              fallback: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80",
-              caption: "Reemplazo de contactores y relés en maquinaria de entretenimiento pesado.",
+              src: "assets/img/galerias/megajuegos-maracay/MJMcy2.jpg",
+              fallback: "assets/img/MJlogo.png",
+              caption: knownPhotoCaptions["MJMcy2.jpg"],
             },
             {
-              src: "assets/img/megajuegos-bar-3.jpg",
-              fallback: "https://images.unsplash.com/photo-1517420704952-d9f39e95b43e?auto=format&fit=crop&w=1200&q=80",
-              caption: "Prueba de aislamiento en transformadores y filtros de línea AC.",
+              src: "assets/img/galerias/megajuegos-maracay/MJMcy3.jpg",
+              fallback: "assets/img/MJlogo.png",
+              caption: knownPhotoCaptions["MJMcy3.jpg"],
             },
             {
-              src: "assets/img/megajuegos-bar-4.jpg",
-              fallback: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
-              caption: "Revisión y ajuste del arnés eléctrico general de la batería de máquinas.",
-            },
-            {
-              src: "assets/img/megajuegos-bar-5.jpg",
-              fallback: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=1200&q=80",
-              caption: "Certificación técnica final de operatividad y documentación de entrega.",
+              src: "assets/img/galerias/megajuegos-maracay/MJMcy4.jpg",
+              fallback: "assets/img/MJlogo.png",
+              caption: knownPhotoCaptions["MJMcy4.jpg"],
             },
           ],
         },
       };
 
-      // Carrusel CoverFlow suave para las 6 sedes nacionales
+      function formatPhotoCountLabel(count) {
+        if (count === 0) return "Próximamente";
+        return `${count} ${count === 1 ? "Fotografía" : "Fotografías"}`;
+      }
+
+      function syncAllPhotoCounts() {
+        document.querySelectorAll("[data-photo-count]").forEach((el) => {
+          const key = el.getAttribute("data-photo-count");
+          if (galleryData[key]) {
+            el.textContent = formatPhotoCountLabel(galleryData[key].photos.length);
+          }
+        });
+      }
+
+      // Carga automática de fotos desde assets/gallery-manifest.json (generado por GitHub Actions)
+      async function loadGalleryManifest() {
+        try {
+          const res = await fetch(`assets/gallery-manifest.json?v=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) return;
+          const manifest = await res.json();
+          if (!manifest || !manifest.galleries) return;
+
+          Object.keys(galleryData).forEach((key) => {
+            const project = galleryData[key];
+            const folderFiles = manifest.galleries[project.folder];
+            if (Array.isArray(folderFiles)) {
+              project.photos = folderFiles.map((src) => ({
+                src,
+                fallback: project.defaultFallback,
+                caption: buildCaptionFromFilename(src, project),
+              }));
+            }
+          });
+          syncAllPhotoCounts();
+        } catch (_) {
+          // Si se abre en local sin servidor (file://), conserva las fotos precargadas sin fallar
+        }
+      }
+
+      // Carrusel CoverFlow suave filtrado por empresa (Super Videomanía C.A. / Mega Juegos C.A.)
       (function () {
         const stage = document.getElementById("cfStage");
         const pillsWrap = document.getElementById("cfPills");
@@ -2288,178 +2376,119 @@
         const nextBtn = document.getElementById("cfNextBtn");
         const prevBtnMob = document.getElementById("cfPrevBtnMob");
         const nextBtnMob = document.getElementById("cfNextBtnMob");
+        const companyTabs = document.querySelectorAll("#companyTabs .company-tab");
         if (!stage || !pillsWrap) return;
 
-        const nationalBranches = [
-          {
-            key: "videomania-maracaibo",
-            city: "Maracaibo",
-            location: "MARACAIBO (ZULIA)",
-            badge: "2008 – 2016",
-            company: "Super Videomanía C.A.",
-            icon: "fa-solid fa-gamepad",
-            subtitle: "Técnico Electrónico de Planta & Soporte",
-            desc: "Diagnóstico electrónico, soldadura y reparación de tarjetas principales (motherboards), fuentes de poder de pantallas y mantenimiento preventivo de máquinas arcade.",
-            tags: [
-              { icon: "fa-solid fa-bolt", label: "Fuentes de Poder" },
-              { icon: "fa-solid fa-microchip", label: "Placas JAMMA" },
-            ],
-          },
-          {
-            key: "videomania-caracas",
-            city: "Caracas",
-            location: "CARACAS (DTO. CAPITAL)",
-            badge: "Sede Central",
-            company: "Super Videomanía C.A.",
-            icon: "fa-solid fa-bolt",
-            subtitle: "Sistemas & Electromecánica",
-            desc: "Soporte continuo a infraestructura técnica de sala, simuladores interactivos y sistemas electromecánicos de alto tráfico.",
-            tags: [
-              { icon: "fa-solid fa-crosshairs", label: "Simuladores de Tiro" },
-              { icon: "fa-solid fa-gears", label: "Motores & Sensores" },
-            ],
-          },
-          {
-            key: "videomania-valencia",
-            city: "Valencia",
-            location: "VALENCIA (CARABOBO)",
-            badge: "Sede Carabobo",
-            company: "Super Videomanía C.A.",
-            icon: "fa-solid fa-tv",
-            subtitle: "Calibración & Monitores CRT",
-            desc: "Calibración de monitores CRT/LCD, recableado de arneses JAMMA y ajustes finos de audio, convergencia y control.",
-            tags: [
-              { icon: "fa-solid fa-display", label: 'Monitores CRT 29"' },
-              { icon: "fa-solid fa-sliders", label: "Convergencia & Geometría" },
-            ],
-          },
-          {
-            key: "megajuegos-barquisimeto",
-            city: "Barquisimeto",
-            location: "BARQUISIMETO (LARA)",
-            badge: "Sede Lara",
-            company: "Mega Juegos C.A.",
-            icon: "fa-solid fa-coins",
-            subtitle: "Sistemas de Monedas & Hardware",
-            desc: "Reparación de hardware arcade, integración de sistemas de monedas e inspección técnica de líneas de energía.",
-            tags: [
-              { icon: "fa-solid fa-money-bill-wave", label: "Billeteros Digitales" },
-              { icon: "fa-solid fa-shield", label: "Protección Eléctrica" },
-            ],
-          },
-          {
-            key: "megajuegos-maracay",
-            city: "Maracay",
-            location: "MARACAY (ARAGUA)",
-            badge: "Sede Aragua",
-            company: "Mega Juegos C.A.",
-            icon: "fa-solid fa-car",
-            subtitle: "Simulación & Redemption",
-            desc: "Acondicionamiento y servicio correctivo de máquinas de destreza, simuladores de carrera, mesas Airhockey y equipos redemption.",
-            tags: [
-              { icon: "fa-solid fa-ticket", label: "Dispensadores Tickets" },
-              { icon: "fa-solid fa-microchip", label: "Servomotores" },
-            ],
-          },
-          {
-            key: "megajuegos-barinas",
-            city: "Barinas",
-            location: "BARINAS (BARINAS)",
-            badge: "Sede Barinas",
-            company: "Mega Juegos C.A.",
-            icon: "fa-solid fa-shield-halved",
-            subtitle: "Seguridad Eléctrica & En Sitio",
-            desc: "Asistencia técnica en sitio, reemplazo de componentes electrónicos, relés, contactores y verificación de seguridad eléctrica.",
-            tags: [
-              { icon: "fa-solid fa-plug-circle-check", label: "Tierras Físicas" },
-              { icon: "fa-solid fa-bolt-lightning", label: "Relés & Contactores" },
-            ],
-          },
-        ];
+        const nationalBranchesByCompany = {
+          svm: [
+            {
+              key: "videomania-maracaibo",
+              city: "Maracaibo",
+              location: "MARACAIBO (ZULIA)",
+              badge: "2008 – 2016",
+              company: "Super Videomanía C.A.",
+              icon: "fa-solid fa-gamepad",
+              subtitle: "Técnico Electrónico de Planta & Soporte",
+              desc: "Diagnóstico electrónico, soldadura y reparación de tarjetas principales (motherboards), fuentes de poder de pantallas y mantenimiento preventivo de máquinas arcade.",
+              tags: [
+                { icon: "fa-solid fa-bolt", label: "Fuentes de Poder" },
+                { icon: "fa-solid fa-microchip", label: "Placas JAMMA" },
+              ],
+            },
+            {
+              key: "videomania-caracas",
+              city: "Caracas",
+              location: "CARACAS (DTO. CAPITAL)",
+              badge: "Sede Central",
+              company: "Super Videomanía C.A.",
+              icon: "fa-solid fa-bolt",
+              subtitle: "Sistemas & Electromecánica",
+              desc: "Soporte continuo a infraestructura técnica de sala, simuladores interactivos y sistemas electromecánicos de alto tráfico.",
+              tags: [
+                { icon: "fa-solid fa-crosshairs", label: "Simuladores de Tiro" },
+                { icon: "fa-solid fa-gears", label: "Motores & Sensores" },
+              ],
+            },
+            {
+              key: "videomania-valencia",
+              city: "Valencia",
+              location: "VALENCIA (CARABOBO)",
+              badge: "Sede Carabobo",
+              company: "Super Videomanía C.A.",
+              icon: "fa-solid fa-tv",
+              subtitle: "Calibración & Monitores CRT",
+              desc: "Calibración de monitores CRT/LCD, recableado de arneses JAMMA y ajustes finos de audio, convergencia y control.",
+              tags: [
+                { icon: "fa-solid fa-display", label: 'Monitores CRT 29"' },
+                { icon: "fa-solid fa-sliders", label: "Convergencia & Geometría" },
+              ],
+            },
+          ],
+          megajuegos: [
+            {
+              key: "megajuegos-maracaibo",
+              city: "Maracaibo",
+              location: "MARACAIBO (ZULIA)",
+              badge: "Sede Zulia",
+              company: "Mega Juegos C.A.",
+              icon: "fa-solid fa-screwdriver-wrench",
+              subtitle: "Mantenimiento Integral & Diagnóstico",
+              desc: "Soporte técnico integral en sala, diagnóstico de tarjetas electrónicas, actualización de equipos arcade y puesta a punto operativa.",
+              tags: [
+                { icon: "fa-solid fa-microchip", label: "Diagnóstico PCB" },
+                { icon: "fa-solid fa-gamepad", label: "Hardware Arcade" },
+              ],
+            },
+            {
+              key: "megajuegos-barinas",
+              city: "Barinas",
+              location: "BARINAS (BARINAS)",
+              badge: "Sede Barinas",
+              company: "Mega Juegos C.A.",
+              icon: "fa-solid fa-shield-halved",
+              subtitle: "Seguridad Eléctrica & En Sitio",
+              desc: "Asistencia técnica en sitio, reemplazo de componentes electrónicos, relés, contactores y verificación de seguridad eléctrica.",
+              tags: [
+                { icon: "fa-solid fa-plug-circle-check", label: "Tierras Físicas" },
+                { icon: "fa-solid fa-bolt-lightning", label: "Relés & Contactores" },
+              ],
+            },
+            {
+              key: "megajuegos-barquisimeto",
+              city: "Barquisimeto",
+              location: "BARQUISIMETO (LARA)",
+              badge: "Sede Lara",
+              company: "Mega Juegos C.A.",
+              icon: "fa-solid fa-coins",
+              subtitle: "Sistemas de Monedas & Hardware",
+              desc: "Reparación de hardware arcade, integración de sistemas de monedas e inspección técnica de líneas de energía.",
+              tags: [
+                { icon: "fa-solid fa-money-bill-wave", label: "Billeteros Digitales" },
+                { icon: "fa-solid fa-shield", label: "Protección Eléctrica" },
+              ],
+            },
+            {
+              key: "megajuegos-maracay",
+              city: "Maracay",
+              location: "MARACAY (ARAGUA)",
+              badge: "Sede Aragua",
+              company: "Mega Juegos C.A.",
+              icon: "fa-solid fa-car",
+              subtitle: "Simulación & Redemption",
+              desc: "Acondicionamiento y servicio correctivo de máquinas de destreza, simuladores de carrera, mesas Airhockey y equipos redemption.",
+              tags: [
+                { icon: "fa-solid fa-ticket", label: "Dispensadores Tickets" },
+                { icon: "fa-solid fa-microchip", label: "Servomotores" },
+              ],
+            },
+          ],
+        };
 
+        let activeCompany = "svm";
+        let activeBranches = nationalBranchesByCompany[activeCompany];
         let activeIdx = 0;
-        const total = nationalBranches.length;
-        const cardEls = [];
-        const pillEls = [];
-
-        nationalBranches.forEach((item, idx) => {
-          const count = galleryData[item.key] ? galleryData[item.key].photos.length : 5;
-          const card = document.createElement("article");
-          card.className =
-            "cf-card cursor-pointer bg-[var(--card-bg)] backdrop-blur-md p-6 md:p-7 rounded-2xl border border-white/10 shadow-2xl flex flex-col justify-between";
-          card.innerHTML = `
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="tech-tag"><i class="fa-solid fa-location-dot"></i> ${item.location}</span>
-                <span class="text-xs font-mono text-gray-300 bg-black/65 px-2.5 py-1 rounded-lg border border-white/10 flex items-center gap-1.5 font-semibold">
-                  <span class="w-1.5 h-1.5 rounded-full bg-[var(--primary-color)]"></span>
-                  ${item.badge}
-                </span>
-              </div>
-              <div class="flex items-start gap-3.5 mb-4">
-                <div class="w-12 h-12 rounded-xl bg-black/75 border border-white/10 flex-shrink-0 flex items-center justify-center text-[var(--primary-color)] text-xl">
-                  <i class="${item.icon}"></i>
-                </div>
-                <div>
-                  <h4 class="text-xl md:text-2xl font-bold text-white leading-tight">${item.company}</h4>
-                  <p class="text-xs md:text-sm text-gray-300 font-mono mt-0.5">${item.subtitle}</p>
-                </div>
-              </div>
-              <p class="text-gray-200 text-sm md:text-base leading-relaxed mb-5">${item.desc}</p>
-              <div class="flex flex-wrap gap-2 mb-5">
-                ${item.tags
-                  .map(
-                    (t) =>
-                      `<span class="bg-black/60 text-xs md:text-sm px-3 py-1 rounded-lg border border-white/10 text-gray-200 flex items-center gap-1.5"><i class="${t.icon} text-[var(--primary-color)]"></i> ${t.label}</span>`,
-                  )
-                  .join("")}
-              </div>
-            </div>
-            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
-              <span class="text-xs md:text-sm text-gray-300 font-mono flex items-center gap-1.5">
-                <i class="fa-solid fa-images text-[var(--primary-color)]"></i>
-                ${count} ${count === 1 ? "Fotografía" : "Fotografías"}
-              </span>
-              <button class="cf-open-btn inline-flex items-center gap-2 bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-white text-xs md:text-sm font-bold px-4 py-2 rounded-xl transition shadow cursor-pointer" type="button">
-                <i class="fa-solid fa-camera"></i>
-                Ver Galería
-              </button>
-            </div>
-          `;
-
-          card.addEventListener("click", () => {
-            if (idx === activeIdx) {
-              openGallery(item.key);
-            } else {
-              activeIdx = idx;
-              layoutCarousel();
-            }
-          });
-
-          card.querySelector(".cf-open-btn").addEventListener("click", (e) => {
-            e.stopPropagation();
-            if (idx !== activeIdx) {
-              activeIdx = idx;
-              layoutCarousel();
-            }
-            openGallery(item.key);
-          });
-
-          stage.appendChild(card);
-          cardEls.push(card);
-
-          const pill = document.createElement("button");
-          pill.type = "button";
-          pill.className =
-            "px-3.5 py-1.5 rounded-full text-xs md:text-sm font-semibold border transition cursor-pointer";
-          pill.textContent = item.city;
-          pill.addEventListener("click", () => {
-            activeIdx = idx;
-            layoutCarousel();
-          });
-          pillsWrap.appendChild(pill);
-          pillEls.push(pill);
-        });
+        let cardEls = [];
+        let pillEls = [];
 
         function shortestOffset(i, active, n) {
           let d = i - active;
@@ -2483,6 +2512,7 @@
         }
 
         function layoutCarousel() {
+          const total = activeBranches.length;
           const isDesktop = window.innerWidth >= 768;
           const shiftX = isDesktop ? 320 : 210;
 
@@ -2526,10 +2556,122 @@
           });
         }
 
+        function renderCompanyCarousel(companyId) {
+          activeCompany = companyId;
+          activeBranches = nationalBranchesByCompany[companyId] || [];
+          activeIdx = 0;
+          stage.innerHTML = "";
+          pillsWrap.innerHTML = "";
+          cardEls = [];
+          pillEls = [];
+
+          companyTabs.forEach((tab) => {
+            const isSelected = tab.getAttribute("data-company") === companyId;
+            tab.classList.toggle("active", isSelected);
+            tab.setAttribute("aria-selected", String(isSelected));
+            tab.classList.toggle("bg-white/[0.03]", !isSelected);
+            tab.classList.toggle("text-gray-300", !isSelected);
+            tab.classList.toggle("border-white/10", !isSelected);
+          });
+
+          activeBranches.forEach((item, idx) => {
+            const count = galleryData[item.key] ? galleryData[item.key].photos.length : 0;
+            const card = document.createElement("article");
+            card.className =
+              "cf-card cursor-pointer bg-[var(--card-bg)] backdrop-blur-md p-6 md:p-7 rounded-2xl border border-white/10 shadow-2xl flex flex-col justify-between";
+            card.innerHTML = `
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="tech-tag"><i class="fa-solid fa-location-dot"></i> ${item.location}</span>
+                  <span class="text-xs font-mono text-gray-300 bg-black/65 px-2.5 py-1 rounded-lg border border-white/10 flex items-center gap-1.5 font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[var(--primary-color)]"></span>
+                    ${item.badge}
+                  </span>
+                </div>
+                <div class="flex items-start gap-3.5 mb-4">
+                  <div class="w-12 h-12 rounded-xl bg-black/75 border border-white/10 flex-shrink-0 flex items-center justify-center text-[var(--primary-color)] text-xl">
+                    <i class="${item.icon}"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-xl md:text-2xl font-bold text-white leading-tight">${item.company}</h4>
+                    <p class="text-xs md:text-sm text-gray-300 font-mono mt-0.5">${item.subtitle}</p>
+                  </div>
+                </div>
+                <p class="text-gray-200 text-sm md:text-base leading-relaxed mb-5">${item.desc}</p>
+                <div class="flex flex-wrap gap-2 mb-5">
+                  ${item.tags
+                    .map(
+                      (t) =>
+                        `<span class="bg-black/60 text-xs md:text-sm px-3 py-1 rounded-lg border border-white/10 text-gray-200 flex items-center gap-1.5"><i class="${t.icon} text-[var(--primary-color)]"></i> ${t.label}</span>`,
+                    )
+                    .join("")}
+                </div>
+              </div>
+              <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                <span class="text-xs md:text-sm text-gray-300 font-mono flex items-center gap-1.5">
+                  <i class="fa-solid fa-images text-[var(--primary-color)]"></i>
+                  <span data-photo-count="${item.key}">${formatPhotoCountLabel(count)}</span>
+                </span>
+                <button class="cf-open-btn inline-flex items-center gap-2 bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-white text-xs md:text-sm font-bold px-4 py-2 rounded-xl transition shadow cursor-pointer" type="button">
+                  <i class="fa-solid fa-camera"></i>
+                  Ver Galería
+                </button>
+              </div>
+            `;
+
+            card.addEventListener("click", () => {
+              if (idx === activeIdx) {
+                openGallery(item.key);
+              } else {
+                activeIdx = idx;
+                layoutCarousel();
+              }
+            });
+
+            card.querySelector(".cf-open-btn").addEventListener("click", (e) => {
+              e.stopPropagation();
+              if (idx !== activeIdx) {
+                activeIdx = idx;
+                layoutCarousel();
+              }
+              openGallery(item.key);
+            });
+
+            stage.appendChild(card);
+            cardEls.push(card);
+
+            const pill = document.createElement("button");
+            pill.type = "button";
+            pill.className =
+              "px-3.5 py-1.5 rounded-full text-xs md:text-sm font-semibold border transition cursor-pointer";
+            pill.textContent = item.city;
+            pill.addEventListener("click", () => {
+              activeIdx = idx;
+              layoutCarousel();
+            });
+            pillsWrap.appendChild(pill);
+            pillEls.push(pill);
+          });
+
+          syncUniformHeight();
+          layoutCarousel();
+        }
+
         function step(delta) {
+          const total = activeBranches.length;
+          if (!total) return;
           activeIdx = (activeIdx + delta + total) % total;
           layoutCarousel();
         }
+
+        companyTabs.forEach((tab) => {
+          tab.addEventListener("click", () => {
+            const nextCompany = tab.getAttribute("data-company");
+            if (nextCompany && nextCompany !== activeCompany) {
+              renderCompanyCarousel(nextCompany);
+            }
+          });
+        });
 
         if (prevBtn) prevBtn.addEventListener("click", () => step(-1));
         if (nextBtn) nextBtn.addEventListener("click", () => step(1));
@@ -2558,18 +2700,13 @@
           syncUniformHeight();
           layoutCarousel();
         });
-        syncUniformHeight();
-        layoutCarousel();
+
+        renderCompanyCarousel(activeCompany);
       })();
 
-      // Sincronizar automáticamente el contador de fotografías en cada tarjeta
-      document.querySelectorAll("[data-photo-count]").forEach((el) => {
-        const key = el.getAttribute("data-photo-count");
-        if (galleryData[key]) {
-          const count = galleryData[key].photos.length;
-          el.textContent = `${count} ${count === 1 ? "Fotografía" : "Fotografías"}`;
-        }
-      });
+      // Sincronizar contadores iniciales y luego actualizar automáticamente desde el manifest
+      syncAllPhotoCounts();
+      loadGalleryManifest();
 
       // Soporte de teclado (Enter / Espacio) en tarjetas de portafolio
       document.querySelectorAll(".portfolio-card").forEach((card) => {
@@ -2581,12 +2718,14 @@
         });
       });
 
-      // CONTROLADOR DEL MODAL DE GALERÍA
+      // CONTROLADOR DEL MODAL DE GALERÍA (con animación direccional profesional)
       const modal = document.getElementById("galleryModal");
       const modalTitle = document.getElementById("modalProjectTitle");
       const modalBadge = document.getElementById("modalProjectBadge");
       const modalLocation = document.getElementById("modalProjectLocation");
       const modalMainImage = document.getElementById("modalMainImage");
+      const modalEmptyState = document.getElementById("modalEmptyState");
+      const modalEmptyHint = document.getElementById("modalEmptyHint");
       const modalImageStage = document.getElementById("modalImageStage");
       const modalCaption = document.getElementById("modalCaption");
       const modalCounter = document.getElementById("modalPhotoCounter");
@@ -2598,36 +2737,51 @@
       let currentProjectKey = null;
       let currentPhotoIndex = 0;
       let touchStartX = 0;
+      let slideTimer = null;
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       function preloadPhoto(photo) {
         if (!photo) return;
         const img = new Image();
         img.onerror = () => {
           img.onerror = null;
-          img.src = photo.fallback;
+          if (photo.fallback) img.src = photo.fallback;
         };
         img.src = photo.src;
       }
 
-      function loadActivePhoto() {
-        if (!currentProjectKey || !galleryData[currentProjectKey]) return;
-        const project = galleryData[currentProjectKey];
-        const photo = project.photos[currentPhotoIndex];
+      function clearModalAnimClasses() {
+        modalMainImage.classList.remove(
+          "slide-out-next",
+          "slide-out-prev",
+          "slide-in-next",
+          "slide-in-prev",
+          "slide-in-fade",
+        );
+      }
 
-        modalMainImage.style.opacity = "0.4";
-        modalMainImage.onload = () => {
-          modalMainImage.style.opacity = "1";
-        };
+      function applyPhotoToStage(photo, project, direction) {
         modalMainImage.onerror = () => {
           modalMainImage.onerror = null;
-          modalMainImage.src = photo.fallback;
+          if (photo.fallback) modalMainImage.src = photo.fallback;
         };
         modalMainImage.src = photo.src;
 
-        // Precargar foto siguiente para navegación instantánea
-        const nextPhoto = project.photos[(currentPhotoIndex + 1) % project.photos.length];
-        preloadPhoto(nextPhoto);
+        clearModalAnimClasses();
+        void modalMainImage.offsetWidth; // fuerza reflow para reiniciar la animación
+        if (!prefersReducedMotion) {
+          if (direction > 0) modalMainImage.classList.add("slide-in-next");
+          else if (direction < 0) modalMainImage.classList.add("slide-in-prev");
+          else modalMainImage.classList.add("slide-in-fade");
+        }
 
+        // Precargar foto siguiente y anterior para navegación instantánea
+        if (project.photos.length > 1) {
+          preloadPhoto(project.photos[(currentPhotoIndex + 1) % project.photos.length]);
+          preloadPhoto(project.photos[(currentPhotoIndex - 1 + project.photos.length) % project.photos.length]);
+        }
+
+        modalCaption.parentElement.classList.remove("hidden");
         modalCaption.querySelector("span").textContent = photo.caption;
         modalCounter.textContent = `Foto ${currentPhotoIndex + 1} de ${project.photos.length}`;
 
@@ -2649,6 +2803,44 @@
         });
       }
 
+      function loadActivePhoto(direction = 0) {
+        if (!currentProjectKey || !galleryData[currentProjectKey]) return;
+        const project = galleryData[currentProjectKey];
+        const total = project.photos.length;
+
+        if (total === 0) {
+          modalMainImage.classList.add("hidden");
+          modalEmptyState.classList.remove("hidden");
+          modalEmptyState.classList.add("flex");
+          modalEmptyHint.textContent = `Aún no hay fotografías en ${project.title} — ${project.location}. Sube imágenes a assets/img/galerias/${project.folder}/ para mostrarlas automáticamente.`;
+          modalCaption.parentElement.classList.add("hidden");
+          modalCounter.textContent = "0 fotos";
+          prevBtn.classList.add("hidden");
+          nextBtn.classList.add("hidden");
+          return;
+        }
+
+        modalMainImage.classList.remove("hidden");
+        modalEmptyState.classList.add("hidden");
+        modalEmptyState.classList.remove("flex");
+        const showArrows = total > 1;
+        prevBtn.classList.toggle("hidden", !showArrows);
+        nextBtn.classList.toggle("hidden", !showArrows);
+
+        const photo = project.photos[currentPhotoIndex];
+        clearTimeout(slideTimer);
+
+        if (direction !== 0 && !prefersReducedMotion) {
+          clearModalAnimClasses();
+          modalMainImage.classList.add(direction > 0 ? "slide-out-next" : "slide-out-prev");
+          slideTimer = setTimeout(() => {
+            applyPhotoToStage(photo, project, direction);
+          }, 130);
+        } else {
+          applyPhotoToStage(photo, project, direction);
+        }
+      }
+
       function openGallery(projectKey) {
         const project = galleryData[projectKey];
         if (!project) return;
@@ -2661,6 +2853,8 @@
         modalLocation.innerHTML = `<i class="fa-solid fa-location-dot text-[var(--primary-color)] text-xs"></i> ${project.location}`;
 
         modalThumbnails.innerHTML = "";
+        modalThumbnails.parentElement.classList.toggle("hidden", project.photos.length === 0);
+
         project.photos.forEach((item, idx) => {
           const thumbBtn = document.createElement("button");
           thumbBtn.type = "button";
@@ -2672,21 +2866,23 @@
           thumbImg.alt = `Miniatura ${idx + 1}`;
           thumbImg.onerror = () => {
             thumbImg.onerror = null;
-            thumbImg.src = item.fallback;
+            if (item.fallback) thumbImg.src = item.fallback;
           };
           thumbImg.src = item.src;
 
           thumbBtn.appendChild(thumbImg);
           thumbBtn.addEventListener("click", (e) => {
             e.stopPropagation();
+            if (idx === currentPhotoIndex) return;
+            const dir = idx > currentPhotoIndex ? 1 : -1;
             currentPhotoIndex = idx;
-            loadActivePhoto();
+            loadActivePhoto(dir);
           });
 
           modalThumbnails.appendChild(thumbBtn);
         });
 
-        loadActivePhoto();
+        loadActivePhoto(0);
 
         modal.classList.remove("hidden");
         modal.classList.add("flex");
@@ -2694,6 +2890,7 @@
       }
 
       function closeGallery() {
+        clearTimeout(slideTimer);
         modal.classList.add("hidden");
         modal.classList.remove("flex");
         document.body.style.overflow = "";
@@ -2703,15 +2900,17 @@
       function showNextPhoto() {
         if (!currentProjectKey) return;
         const total = galleryData[currentProjectKey].photos.length;
+        if (total <= 1) return;
         currentPhotoIndex = (currentPhotoIndex + 1) % total;
-        loadActivePhoto();
+        loadActivePhoto(1);
       }
 
       function showPrevPhoto() {
         if (!currentProjectKey) return;
         const total = galleryData[currentProjectKey].photos.length;
+        if (total <= 1) return;
         currentPhotoIndex = (currentPhotoIndex - 1 + total) % total;
-        loadActivePhoto();
+        loadActivePhoto(-1);
       }
 
       // Event Listeners del Modal

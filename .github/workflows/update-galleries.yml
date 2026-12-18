@@ -1,0 +1,80 @@
+name: Update Gallery Manifest
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "assets/img/galerias/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate assets/gallery-manifest.json
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          from datetime import datetime, timezone
+
+          base_dir = os.path.join("assets", "img", "galerias")
+          out_file = os.path.join("assets", "gallery-manifest.json")
+          valid_exts = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"}
+
+          def nat_key(name: str):
+              return [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", name)]
+
+          galleries = {}
+          if os.path.isdir(base_dir):
+              for folder in sorted(os.listdir(base_dir)):
+                  folder_path = os.path.join(base_dir, folder)
+                  if not os.path.isdir(folder_path):
+                      continue
+                  images = []
+                  for fname in sorted(os.listdir(folder_path), key=nat_key):
+                      fpath = os.path.join(folder_path, fname)
+                      if os.path.isfile(fpath) and os.path.splitext(fname)[1].lower() in valid_exts:
+                          images.append(f"assets/img/galerias/{folder}/{fname}")
+                  galleries[folder] = images
+
+          # Only update if the galleries map actually changed (avoids pointless commits)
+          prev_galleries = None
+          if os.path.isfile(out_file):
+              try:
+                  with open(out_file, "r", encoding="utf-8") as fh:
+                      prev_galleries = json.load(fh).get("galleries")
+              except Exception:
+                  prev_galleries = None
+
+          if prev_galleries == galleries:
+              print("No gallery changes detected.")
+          else:
+              manifest = {
+                  "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                  "galleries": galleries,
+              }
+              with open(out_file, "w", encoding="utf-8") as fh:
+                  json.dump(manifest, fh, indent=2, ensure_ascii=False)
+                  fh.write("\n")
+              print("Updated assets/gallery-manifest.json")
+          PY
+
+      - name: Commit and push updated manifest
+        run: |
+          if [ -n "$(git status --porcelain assets/gallery-manifest.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/gallery-manifest.json
+            git commit -m "chore: auto-update gallery manifest [skip ci]"
+            git push
+          else
+            echo "Manifest already up to date."
+          fi
