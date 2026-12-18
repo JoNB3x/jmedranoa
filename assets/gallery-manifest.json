@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T18:03:47Z",
+  "generatedAt": "2026-12-18T18:10:11Z",
   "galleries": {
     "epol": [
       "assets/img/galerias/epol/copi2.jpeg",
@@ -29,6 +29,8 @@
       "assets/img/galerias/svm-maracaibo/svm3.jpeg",
       "assets/img/galerias/svm-maracaibo/svm4.jpeg"
     ],
-    "svm-valencia": []
+    "svm-valencia": [
+      "assets/img/galerias/svm-valencia/image_d9994df5.jpg"
+    ]
   }
 }
