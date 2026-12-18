@@ -827,7 +827,7 @@
     <!-- SERVICIOS TÉCNICOS (FONDO DIGITAL VISIBLE) -->
     <section class="py-24 relative z-10 bg-black/35 scroll-mt-24 border-t border-white/10" id="servicios">
       <div class="max-w-7xl mx-auto px-6 md:px-8 relative">
-        <div class="text-center mb-16 fade-up">
+        <div class="text-center mb-12 fade-up">
           <span class="text-[var(--primary-color)] text-sm md:text-base font-bold tracking-widest uppercase mb-2 block" data-i18n="services.eyebrow">
             Especialidades &amp; Diagnóstico
           </span>
@@ -837,82 +837,53 @@
           </h2>
           <div class="w-16 h-1 bg-[var(--primary-color)] mx-auto mt-4 rounded-full"></div>
         </div>
-        <div class="grid md:grid-cols-4 sm:grid-cols-2 gap-6">
-          <!-- Servicio 1 -->
-          <div
-            class="bg-[var(--card-bg)] backdrop-blur-md p-7 rounded-2xl border border-white/10 transition-all fade-up text-center card-zoom group"
-          >
-            <div
-              class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-black/60 flex items-center justify-center text-[var(--primary-color)] text-3xl group-hover:scale-105 transition border border-white/10 group-hover:border-[var(--primary-color)]/60"
-            >
-              <i class="fa-solid fa-gamepad"></i>
-            </div>
-            <h3
-              class="text-xl font-bold mb-3 text-white group-hover:text-[var(--primary-color)] transition"
-              data-i18n="services.s1.title"
-            >
-              Máquinas Arcade
-            </h3>
-            <p class="text-gray-300 text-sm md:text-base leading-relaxed" data-i18n="services.s1.desc">
-              Restauración de chasises, fuentes de poder, calibración de monitores CRT/LCD y mantenimiento de salas.
-            </p>
+
+        <!-- Carrusel CoverFlow escalable de Servicios (misma animación 3D que las sedes) -->
+        <div class="relative fade-up" id="servicesCarousel">
+          <div class="cf-stage" id="svcStage" style="min-height: 300px">
+            <!-- Las tarjetas de servicios se renderizan dinámicamente desde SERVICES_DATA -->
           </div>
-          <!-- Servicio 2 -->
-          <div
-            class="bg-[var(--card-bg)] backdrop-blur-md p-7 rounded-2xl border border-white/10 transition-all fade-up text-center card-zoom group"
+
+          <!-- Flechas laterales (escritorio) -->
+          <button
+            aria-label="Servicio anterior"
+            class="hidden md:flex absolute left-0 lg:left-2 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-black/80 hover:bg-[var(--primary-color)] text-white border border-white/15 hover:border-[var(--primary-color)] transition items-center justify-center shadow-xl cursor-pointer"
+            id="svcPrevBtn"
+            type="button"
           >
-            <div
-              class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-black/60 flex items-center justify-center text-[var(--primary-color)] text-3xl group-hover:scale-105 transition border border-white/10 group-hover:border-[var(--primary-color)]/60"
-            >
-              <i class="fa-solid fa-microchip"></i>
-            </div>
-            <h3
-              class="text-xl font-bold mb-3 text-white group-hover:text-[var(--primary-color)] transition"
-              data-i18n="services.s2.title"
-            >
-              Electrónica &amp; Soldadura
-            </h3>
-            <p class="text-gray-300 text-sm md:text-base leading-relaxed" data-i18n="services.s2.desc">
-              Diagnóstico industrial a nivel de componentes, microsoldadura y reparación de placas PCB, motherboards y fuentes conmutadas.
-            </p>
-          </div>
-          <!-- Servicio 3 -->
-          <div
-            class="bg-[var(--card-bg)] backdrop-blur-md p-7 rounded-2xl border border-white/10 transition-all fade-up text-center card-zoom group"
+            <i class="fa-solid fa-chevron-left text-lg"></i>
+          </button>
+          <button
+            aria-label="Servicio siguiente"
+            class="hidden md:flex absolute right-0 lg:right-2 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-black/80 hover:bg-[var(--primary-color)] text-white border border-white/15 hover:border-[var(--primary-color)] transition items-center justify-center shadow-xl cursor-pointer"
+            id="svcNextBtn"
+            type="button"
           >
-            <div
-              class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-black/60 flex items-center justify-center text-[var(--primary-color)] text-3xl group-hover:scale-105 transition border border-white/10 group-hover:border-[var(--primary-color)]/60"
-            >
-              <i class="fa-solid fa-satellite-dish"></i>
+            <i class="fa-solid fa-chevron-right text-lg"></i>
+          </button>
+
+          <!-- Píldoras de acceso rápido + controles móvil -->
+          <div class="mt-4 flex flex-col items-center gap-3">
+            <div class="flex flex-wrap justify-center gap-2" id="svcPills"></div>
+            <div class="flex md:hidden items-center gap-3 mt-1">
+              <button
+                aria-label="Servicio anterior móvil"
+                class="w-11 h-10 rounded-xl bg-white/10 active:bg-[var(--primary-color)] border border-white/15 text-white flex items-center justify-center"
+                id="svcPrevBtnMob"
+                type="button"
+              >
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <span class="text-xs font-mono text-gray-300" data-i18n="nat.swipe">Desliza o toca</span>
+              <button
+                aria-label="Servicio siguiente móvil"
+                class="w-11 h-10 rounded-xl bg-white/10 active:bg-[var(--primary-color)] border border-white/15 text-white flex items-center justify-center"
+                id="svcNextBtnMob"
+                type="button"
+              >
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
             </div>
-            <h3
-              class="text-xl font-bold mb-3 text-white group-hover:text-[var(--primary-color)] transition"
-              data-i18n="services.s3.title"
-            >
-              GPS &amp; Telemetría (Wialon)
-            </h3>
-            <p class="text-gray-300 text-sm md:text-base leading-relaxed" data-i18n="services.s3.desc">
-              Instalación de GPS en flotas pesadas y contratistas petroleras/mineras, administración Wialon, geocercas y seguridad vial.
-            </p>
-          </div>
-          <!-- Servicio 4 -->
-          <div
-            class="bg-[var(--card-bg)] backdrop-blur-md p-7 rounded-2xl border border-white/10 transition-all fade-up text-center card-zoom group"
-          >
-            <div
-              class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-black/60 flex items-center justify-center text-[var(--primary-color)] text-3xl group-hover:scale-105 transition border border-white/10 group-hover:border-[var(--primary-color)]/60"
-            >
-              <i class="fa-solid fa-network-wired"></i>
-            </div>
-            <h3
-              class="text-xl font-bold mb-3 text-white group-hover:text-[var(--primary-color)] transition"
-              data-i18n="services.s4.title"
-            >
-              Soporte IT, Redes &amp; CCTV
-            </h3>
-            <p class="text-gray-300 text-sm md:text-base leading-relaxed" data-i18n="services.s4.desc">
-              Mantenimiento PC/Mac, sistemas operativos, cableado estructurado e instalación integral de cámaras CCTV.
-            </p>
           </div>
         </div>
       </div>
@@ -3244,6 +3215,282 @@
         renderCompanyCarousel(activeCompany);
       })();
 
+      // Carrusel CoverFlow escalable para Servicios Técnicos (agregar nuevos servicios en SERVICES_DATA)
+      const SERVICES_DATA = [
+        {
+          id: "arcade",
+          icon: "fa-solid fa-gamepad",
+          es: {
+            pill: "Arcade",
+            title: "Máquinas Arcade",
+            desc: "Restauración integral de simuladores y chasises, fuentes de poder, calibración CRT/LCD y mantenimiento de salas.",
+          },
+          en: {
+            pill: "Arcade",
+            title: "Arcade Machines",
+            desc: "Full restoration of simulators and chassis, power supplies, CRT/LCD calibration, and arcade room maintenance.",
+          },
+        },
+        {
+          id: "electronics",
+          icon: "fa-solid fa-microchip",
+          es: {
+            pill: "Electrónica",
+            title: "Electrónica & Soldadura",
+            desc: "Diagnóstico industrial a nivel de componentes, microsoldadura y reparación de placas PCB, motherboards y fuentes conmutadas.",
+          },
+          en: {
+            pill: "Electronics",
+            title: "Electronics & Soldering",
+            desc: "Industrial component-level diagnostics, micro-soldering, and repair of PCBs, motherboards, and switching power supplies.",
+          },
+        },
+        {
+          id: "gps",
+          icon: "fa-solid fa-satellite-dish",
+          es: {
+            pill: "GPS / Wialon",
+            title: "GPS & Telemetría (Wialon)",
+            desc: "Instalación de GPS en flotas pesadas y contratistas petroleras/mineras, administración Wialon, geocercas y seguridad vial.",
+          },
+          en: {
+            pill: "GPS / Wialon",
+            title: "GPS & Telemetry (Wialon)",
+            desc: "GPS installation for heavy fleets and Oil & Gas / mining contractors, Wialon administration, geofencing, and road safety.",
+          },
+        },
+        {
+          id: "it",
+          icon: "fa-solid fa-network-wired",
+          es: {
+            pill: "IT & CCTV",
+            title: "Soporte IT, Redes & CCTV",
+            desc: "Infraestructura corporativa y de campo: mantenimiento PC/Mac, cableado estructurado, redes y sistemas integrales CCTV.",
+          },
+          en: {
+            pill: "IT & CCTV",
+            title: "IT Support, Networks & CCTV",
+            desc: "Corporate and field infrastructure: PC/Mac maintenance, structured cabling, networking, and end-to-end CCTV systems.",
+          },
+        },
+        {
+          id: "ai",
+          icon: "fa-solid fa-brain",
+          es: {
+            pill: "Consultoría IA",
+            title: "Consultoría IA",
+            desc: "Aplicación práctica de herramientas de inteligencia artificial para resolver problemas concretos, optimizar tareas diarias y adaptar soluciones a las necesidades que indique cada cliente.",
+          },
+          en: {
+            pill: "AI Consulting",
+            title: "AI Consulting",
+            desc: "Practical application of AI tools to solve real-world problems, streamline daily tasks, and adapt solutions to each client's specific needs.",
+          },
+        },
+        {
+          id: "software",
+          icon: "fa-solid fa-code",
+          es: {
+            pill: "Software & KDS",
+            title: "Desarrollo de Software Personalizado",
+            desc: "Sistemas KDS (pantallas de cocina) y software a medida para negocios de comida, fácilmente adaptables a comercios y otros rubros según tus requerimientos.",
+          },
+          en: {
+            pill: "Software & KDS",
+            title: "Custom Software Development",
+            desc: "KDS (Kitchen Display Systems) and custom software for food businesses, easily adaptable to retail and other industries based on your operational needs.",
+          },
+        },
+      ];
+
+      (function () {
+        const stage = document.getElementById("svcStage");
+        const pillsWrap = document.getElementById("svcPills");
+        const prevBtn = document.getElementById("svcPrevBtn");
+        const nextBtn = document.getElementById("svcNextBtn");
+        const prevBtnMob = document.getElementById("svcPrevBtnMob");
+        const nextBtnMob = document.getElementById("svcNextBtnMob");
+        if (!stage || !pillsWrap || !SERVICES_DATA.length) return;
+
+        let activeIdx = 0;
+        let cardEls = [];
+        let pillEls = [];
+
+        function shortestOffset(i, active, n) {
+          let d = i - active;
+          if (d > n / 2) d -= n;
+          if (d < -n / 2) d += n;
+          return d;
+        }
+
+        function syncUniformHeight() {
+          cardEls.forEach((c) => {
+            c.style.minHeight = "";
+          });
+          let maxH = 260;
+          cardEls.forEach((c) => {
+            if (c.offsetHeight > maxH) maxH = c.offsetHeight;
+          });
+          cardEls.forEach((c) => {
+            c.style.minHeight = maxH + "px";
+          });
+          stage.style.minHeight = maxH + 24 + "px";
+        }
+
+        function layoutServicesCarousel() {
+          const total = SERVICES_DATA.length;
+          const isDesktop = window.innerWidth >= 768;
+          const shiftX = isDesktop ? 320 : 210;
+
+          cardEls.forEach((card, i) => {
+            const d = shortestOffset(i, activeIdx, total);
+            const absD = Math.abs(d);
+            const titleEl = card.querySelector(".svc-title");
+            const iconBox = card.querySelector(".svc-icon-box");
+
+            if (d === 0) {
+              card.style.transform = "translateX(-50%) translateZ(0px) scale(1) rotateY(0deg)";
+              card.style.opacity = "1";
+              card.style.zIndex = "20";
+              card.style.pointerEvents = "auto";
+              card.style.borderColor = "rgba(255, 79, 0, 0.7)";
+              card.style.boxShadow = "0 18px 42px rgba(0,0,0,0.65), 0 0 26px rgba(255, 79, 0, 0.22)";
+              if (titleEl) {
+                titleEl.classList.add("text-[var(--primary-color)]");
+                titleEl.classList.remove("text-white");
+              }
+              if (iconBox) {
+                iconBox.classList.add("border-[var(--primary-color)]/60", "scale-105");
+                iconBox.classList.remove("border-white/10");
+              }
+            } else if (absD === 1) {
+              const dir = d > 0 ? 1 : -1;
+              const angle = isDesktop ? -12 * dir : 0;
+              card.style.transform = `translateX(calc(-50% + ${dir * shiftX}px)) translateZ(-90px) scale(${isDesktop ? 0.88 : 0.85}) rotateY(${angle}deg)`;
+              card.style.opacity = isDesktop ? "0.52" : "0.18";
+              card.style.zIndex = "10";
+              card.style.pointerEvents = "auto";
+              card.style.borderColor = "rgba(255, 255, 255, 0.1)";
+              card.style.boxShadow = "0 10px 26px rgba(0,0,0,0.5)";
+              if (titleEl) {
+                titleEl.classList.remove("text-[var(--primary-color)]");
+                titleEl.classList.add("text-white");
+              }
+              if (iconBox) {
+                iconBox.classList.remove("border-[var(--primary-color)]/60", "scale-105");
+                iconBox.classList.add("border-white/10");
+              }
+            } else {
+              const dir = d > 0 ? 1 : -1;
+              card.style.transform = `translateX(calc(-50% + ${dir * shiftX * 1.65}px)) translateZ(-180px) scale(0.75)`;
+              card.style.opacity = "0";
+              card.style.zIndex = "1";
+              card.style.pointerEvents = "none";
+            }
+          });
+
+          pillEls.forEach((pill, i) => {
+            const active = i === activeIdx;
+            pill.classList.toggle("bg-[var(--primary-color)]", active);
+            pill.classList.toggle("border-[var(--primary-color)]", active);
+            pill.classList.toggle("text-white", active);
+            pill.classList.toggle("bg-black/50", !active);
+            pill.classList.toggle("border-white/15", !active);
+            pill.classList.toggle("text-gray-300", !active);
+          });
+        }
+
+        function renderServicesCarousel(keepIndex = true) {
+          if (!keepIndex || activeIdx >= SERVICES_DATA.length) activeIdx = 0;
+          const langKey = currentLang === "en" ? "en" : "es";
+          stage.innerHTML = "";
+          pillsWrap.innerHTML = "";
+          cardEls = [];
+          pillEls = [];
+
+          SERVICES_DATA.forEach((svc, idx) => {
+            const copy = svc[langKey] || svc.es;
+            const card = document.createElement("article");
+            card.className =
+              "cf-card cursor-pointer bg-[var(--card-bg)] backdrop-blur-md p-7 md:p-8 rounded-2xl border border-white/10 shadow-2xl text-center flex flex-col items-center justify-center";
+            card.innerHTML = `
+              <div class="svc-icon-box w-16 h-16 mx-auto mb-5 rounded-2xl bg-black/60 flex items-center justify-center text-[var(--primary-color)] text-3xl transition border border-white/10">
+                <i class="${svc.icon}"></i>
+              </div>
+              <h3 class="svc-title text-xl md:text-2xl font-bold mb-3 text-white transition">
+                ${copy.title}
+              </h3>
+              <p class="text-gray-300 text-sm md:text-base leading-relaxed max-w-sm mx-auto">
+                ${copy.desc}
+              </p>
+            `;
+
+            card.addEventListener("click", () => {
+              if (idx !== activeIdx) {
+                activeIdx = idx;
+                layoutServicesCarousel();
+              }
+            });
+
+            stage.appendChild(card);
+            cardEls.push(card);
+
+            const pill = document.createElement("button");
+            pill.type = "button";
+            pill.className =
+              "px-3.5 py-1.5 rounded-full text-xs md:text-sm font-semibold border transition cursor-pointer";
+            pill.textContent = copy.pill;
+            pill.addEventListener("click", () => {
+              activeIdx = idx;
+              layoutServicesCarousel();
+            });
+            pillsWrap.appendChild(pill);
+            pillEls.push(pill);
+          });
+
+          syncUniformHeight();
+          layoutServicesCarousel();
+        }
+
+        function step(delta) {
+          const total = SERVICES_DATA.length;
+          if (!total) return;
+          activeIdx = (activeIdx + delta + total) % total;
+          layoutServicesCarousel();
+        }
+
+        if (prevBtn) prevBtn.addEventListener("click", () => step(-1));
+        if (nextBtn) nextBtn.addEventListener("click", () => step(1));
+        if (prevBtnMob) prevBtnMob.addEventListener("click", () => step(-1));
+        if (nextBtnMob) nextBtnMob.addEventListener("click", () => step(1));
+
+        // Swipe táctil en móvil
+        let svcTouchX = 0;
+        stage.addEventListener(
+          "touchstart",
+          (e) => {
+            svcTouchX = e.changedTouches[0].clientX;
+          },
+          { passive: true },
+        );
+        stage.addEventListener(
+          "touchend",
+          (e) => {
+            const diff = e.changedTouches[0].clientX - svcTouchX;
+            if (Math.abs(diff) > 40) step(diff < 0 ? 1 : -1);
+          },
+          { passive: true },
+        );
+
+        window.addEventListener("resize", () => {
+          syncUniformHeight();
+          layoutServicesCarousel();
+        });
+
+        window.refreshServicesCarousel = () => renderServicesCarousel(true);
+        renderServicesCarousel(true);
+      })();
+
       function applyLanguage(lang) {
         currentLang = lang === "en" ? "en" : "es";
         document.documentElement.lang = currentLang;
@@ -3323,6 +3570,9 @@
 
         if (typeof window.refreshNationalCarousel === "function") {
           window.refreshNationalCarousel();
+        }
+        if (typeof window.refreshServicesCarousel === "function") {
+          window.refreshServicesCarousel();
         }
         syncAllPhotoCounts();
       }

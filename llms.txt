@@ -48,6 +48,8 @@ Técnico Especialista en Electrónica y Telecomunicaciones con más de 15 años 
 - Electrónica: Diagnóstico a nivel de componentes, soldadura de motherboards/PCB, fuentes conmutadas, tierras físicas y seguridad eléctrica.
 - Telemetría & GPS: Plataforma Wialon, geocercas inteligentes, alertas por voz (Copiloto Virtual), configuración e instalación de rastreadores GPS, gestión de flotas.
 - Soporte IT & Redes: Diagnóstico y mantenimiento PC/Mac, sistemas operativos, cableado estructurado, redes de sala, instalación de CCTV, control de inventarios.
+- Consultoría IA: Aplicación práctica de herramientas de inteligencia artificial para resolver problemas concretos, optimizar tareas y adaptar soluciones a las necesidades del cliente.
+- Desarrollo de Software Personalizado: Sistemas KDS (pantallas de cocina) y software a medida para negocios de comida, adaptables a comercios y otros rubros según requerimientos operativos.
 
 ## Idiomas
 - Español: Nativo
