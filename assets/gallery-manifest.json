@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T18:03:04Z",
+  "generatedAt": "2026-12-18T18:03:47Z",
   "galleries": {
     "epol": [
       "assets/img/galerias/epol/copi2.jpeg",
@@ -10,7 +10,9 @@
     ],
     "gametime": [],
     "megajuegos-barinas": [],
-    "megajuegos-barquisimeto": [],
+    "megajuegos-barquisimeto": [
+      "assets/img/galerias/megajuegos-barquisimeto/image_22f86893.jpg"
+    ],
     "megajuegos-maracaibo": [],
     "megajuegos-maracay": [
       "assets/img/galerias/megajuegos-maracay/image_980b0aa0.jpg",
