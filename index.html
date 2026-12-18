@@ -477,7 +477,7 @@
               >
                 JHONNATHAN MEDRANO
               </span>
-              <span class="text-[10px] sm:text-[11px] md:text-xs font-semibold tracking-widest uppercase text-gray-300 mt-1">
+              <span class="text-[10px] sm:text-[11px] md:text-xs font-semibold tracking-widest uppercase text-gray-300 mt-1" data-i18n="brand.subtitle">
                 Electrónica · Arcade · GPS
               </span>
             </div>
@@ -497,23 +497,50 @@
           aria-label="Navegación principal"
           class="hidden lg:flex items-center gap-1 px-1.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10"
         >
-          <a class="nav-pill" data-nav="servicios" href="#servicios">Servicios</a>
-          <a class="nav-pill" data-nav="portafolio" href="#portafolio">Portafolio</a>
-          <a class="nav-pill" data-nav="arcade" href="#arcade">Sobre Mí</a>
-          <a class="nav-pill" data-nav="contacto" href="#contacto">Contacto</a>
+          <a class="nav-pill" data-i18n="nav.services" data-nav="servicios" href="#servicios">Servicios</a>
+          <a class="nav-pill" data-i18n="nav.portfolio" data-nav="portafolio" href="#portafolio">Portafolio</a>
+          <a class="nav-pill" data-i18n="nav.about" data-nav="arcade" href="#arcade">Sobre Mí</a>
+          <a class="nav-pill" data-i18n="nav.contact" data-nav="contacto" href="#contacto">Contacto</a>
         </nav>
 
-        <!-- Zona Derecha: Accesos directos (CV, WhatsApp, Audio) + Menú móvil -->
+        <!-- Zona Derecha: Accesos directos (Idioma, CV, WhatsApp, Audio) + Menú móvil -->
         <div class="flex items-center gap-2 flex-shrink-0">
+          <!-- Selector de idioma ES / EN -->
+          <div
+            aria-label="Selector de idioma"
+            class="inline-flex items-center h-10 p-1 rounded-lg border border-white/15 bg-white/5 text-xs font-bold"
+            role="group"
+          >
+            <button
+              aria-pressed="true"
+              class="lang-btn px-2 py-1 rounded-md transition cursor-pointer bg-[var(--primary-color)] text-white"
+              data-lang="es"
+              title="Cambiar a Español"
+              type="button"
+            >
+              ES
+            </button>
+            <button
+              aria-pressed="false"
+              class="lang-btn px-2 py-1 rounded-md transition cursor-pointer text-gray-300 hover:text-white"
+              data-lang="en"
+              title="Switch to English"
+              type="button"
+            >
+              EN
+            </button>
+          </div>
+
           <a
             class="hidden sm:inline-flex items-center gap-2 h-10 px-3.5 rounded-lg border border-white/15 bg-white/5 hover:border-[var(--primary-color)] hover:text-white text-gray-200 text-xs md:text-sm font-bold transition"
+            data-cv-link="header"
             href="assets/PDF/CV_Jhonnathan_Medrano.pdf"
             rel="noopener noreferrer"
             target="_blank"
             title="Abrir Curriculum Vitae en PDF"
           >
             <i class="fa-solid fa-file-pdf text-[var(--primary-color)]"></i>
-            CV
+            <span data-i18n="header.cv">CV</span>
           </a>
 
           <a
@@ -573,29 +600,32 @@
         id="mobileMenu"
       >
         <div class="flex flex-col space-y-2">
-          <a class="mobile-nav-link px-4 py-3 rounded-lg text-gray-200 hover:bg-white/10 hover:text-white font-semibold transition" href="#servicios">Servicios</a>
-          <a class="mobile-nav-link px-4 py-3 rounded-lg text-gray-200 hover:bg-white/10 hover:text-white font-semibold transition" href="#portafolio">Portafolio</a>
-          <a class="mobile-nav-link px-4 py-3 rounded-lg text-gray-200 hover:bg-white/10 hover:text-white font-semibold transition" href="#arcade">Sobre Mí</a>
-          <a class="mobile-nav-link px-4 py-3 rounded-lg text-gray-200 hover:bg-white/10 hover:text-white font-semibold transition" href="#contacto">Contacto</a>
-          <div class="pt-2 border-t border-white/10 flex gap-2 sm:hidden">
-            <a
-              class="flex-1 px-4 py-2.5 rounded-lg border border-white/15 bg-white/5 text-gray-100 font-bold text-center text-sm flex items-center justify-center gap-2"
-              href="assets/PDF/CV_Jhonnathan_Medrano.pdf"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <i class="fa-solid fa-file-pdf text-[var(--primary-color)]"></i>
-              Ver CV
-            </a>
-            <a
-              class="flex-1 px-4 py-2.5 rounded-lg bg-green-600 text-white font-bold text-center text-sm flex items-center justify-center gap-2"
-              href="https://wa.me/584140680824"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <i class="fa-brands fa-whatsapp"></i>
-              WhatsApp
-            </a>
+          <a class="mobile-nav-link px-4 py-3 rounded-lg text-gray-200 hover:bg-white/10 hover:text-white font-semibold transition" data-i18n="nav.services" href="#servicios">Servicios</a>
+          <a class="mobile-nav-link px-4 py-3 rounded-lg text-gray-200 hover:bg-white/10 hover:text-white font-semibold transition" data-i18n="nav.portfolio" href="#portafolio">Portafolio</a>
+          <a class="mobile-nav-link px-4 py-3 rounded-lg text-gray-200 hover:bg-white/10 hover:text-white font-semibold transition" data-i18n="nav.about" href="#arcade">Sobre Mí</a>
+          <a class="mobile-nav-link px-4 py-3 rounded-lg text-gray-200 hover:bg-white/10 hover:text-white font-semibold transition" data-i18n="nav.contact" href="#contacto">Contacto</a>
+          <div class="pt-2 border-t border-white/10 flex flex-col gap-2 sm:hidden">
+            <div class="flex gap-2">
+              <a
+                class="flex-1 px-4 py-2.5 rounded-lg border border-white/15 bg-white/5 text-gray-100 font-bold text-center text-sm flex items-center justify-center gap-2"
+                data-cv-link="mobile"
+                href="assets/PDF/CV_Jhonnathan_Medrano.pdf"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <i class="fa-solid fa-file-pdf text-[var(--primary-color)]"></i>
+                <span data-i18n="mobile.cv">Ver CV (ES)</span>
+              </a>
+              <a
+                class="flex-1 px-4 py-2.5 rounded-lg bg-green-600 text-white font-bold text-center text-sm flex items-center justify-center gap-2"
+                href="https://wa.me/584140680824"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <i class="fa-brands fa-whatsapp"></i>
+                WhatsApp
+              </a>
+            </div>
           </div>
         </div>
       </nav>
@@ -611,13 +641,13 @@
           class="inline-flex items-center gap-2.5 px-4 py-2 mb-6 rounded-full border border-[var(--primary-color)]/60 bg-black/60 text-[var(--primary-color)] text-xs md:text-sm tracking-widest uppercase font-bold"
         >
           <span class="w-2 h-2 rounded-full bg-[var(--primary-color)]"></span>
-          Soporte Técnico Internacional &amp; Nacional
+          <span data-i18n="hero.badge">Soporte Técnico Internacional &amp; Nacional</span>
         </div>
         <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold mb-6 text-white tracking-tight leading-tight">
-          Soluciones Técnicas &amp;
-          <span class="text-[var(--primary-color)]">Arcade</span>
+          <span data-i18n="hero.title1">Soluciones Técnicas &amp;</span>
+          <span class="text-[var(--primary-color)]" data-i18n="hero.title2">Arcade</span>
         </h1>
-        <p class="text-lg sm:text-xl md:text-2xl text-gray-200 mb-10 max-w-3xl mx-auto font-normal leading-relaxed">
+        <p class="text-lg sm:text-xl md:text-2xl text-gray-200 mb-10 max-w-3xl mx-auto font-normal leading-relaxed" data-i18n="hero.desc">
           Especialista en mantenimiento de hardware de entretenimiento, telecomunicaciones y soporte IT de alto
           rendimiento para tu negocio.
         </p>
@@ -627,14 +657,14 @@
             href="#portafolio"
           >
             <i class="fa-solid fa-images text-lg"></i>
-            Ver Portafolio &amp; Galería
+            <span data-i18n="hero.cta1">Ver Portafolio &amp; Galería</span>
           </a>
           <a
             class="w-full sm:w-auto bg-black/65 hover:bg-black/90 border border-[var(--primary-color)]/70 px-8 py-4 rounded-xl text-base md:text-lg font-bold transition text-gray-100 hover:text-white flex items-center justify-center gap-3"
             href="#contacto"
           >
             <i class="fa-solid fa-paper-plane text-[var(--primary-color)] text-lg"></i>
-            Contactar ahora
+            <span data-i18n="hero.cta2">Contactar ahora</span>
           </a>
         </div>
       </div>
@@ -644,12 +674,12 @@
     <section class="py-24 relative z-10 bg-black/35 scroll-mt-24 border-t border-white/10" id="servicios">
       <div class="max-w-7xl mx-auto px-6 md:px-8 relative">
         <div class="text-center mb-16 fade-up">
-          <span class="text-[var(--primary-color)] text-sm md:text-base font-bold tracking-widest uppercase mb-2 block">
+          <span class="text-[var(--primary-color)] text-sm md:text-base font-bold tracking-widest uppercase mb-2 block" data-i18n="services.eyebrow">
             Especialidades &amp; Diagnóstico
           </span>
           <h2 class="text-3xl md:text-5xl font-extrabold text-white">
-            Servicios
-            <span class="text-[var(--primary-color)]">Técnicos</span>
+            <span data-i18n="services.title1">Servicios</span>
+            <span class="text-[var(--primary-color)]" data-i18n="services.title2">Técnicos</span>
           </h2>
           <div class="w-16 h-1 bg-[var(--primary-color)] mx-auto mt-4 rounded-full"></div>
         </div>
@@ -665,10 +695,11 @@
             </div>
             <h3
               class="text-xl font-bold mb-3 text-white group-hover:text-[var(--primary-color)] transition"
+              data-i18n="services.s1.title"
             >
               Máquinas Arcade
             </h3>
-            <p class="text-gray-300 text-sm md:text-base leading-relaxed">
+            <p class="text-gray-300 text-sm md:text-base leading-relaxed" data-i18n="services.s1.desc">
               Restauración de chasises, fuentes de poder, calibración de monitores CRT/LCD y mantenimiento de salas.
             </p>
           </div>
@@ -683,10 +714,11 @@
             </div>
             <h3
               class="text-xl font-bold mb-3 text-white group-hover:text-[var(--primary-color)] transition"
+              data-i18n="services.s2.title"
             >
               Electrónica &amp; Soldadura
             </h3>
-            <p class="text-gray-300 text-sm md:text-base leading-relaxed">
+            <p class="text-gray-300 text-sm md:text-base leading-relaxed" data-i18n="services.s2.desc">
               Diagnóstico a nivel de componentes, soldadura y reparación de motherboards, placas y fuentes conmutadas.
             </p>
           </div>
@@ -701,10 +733,11 @@
             </div>
             <h3
               class="text-xl font-bold mb-3 text-white group-hover:text-[var(--primary-color)] transition"
+              data-i18n="services.s3.title"
             >
               GPS &amp; Telemetría
             </h3>
-            <p class="text-gray-300 text-sm md:text-base leading-relaxed">
+            <p class="text-gray-300 text-sm md:text-base leading-relaxed" data-i18n="services.s3.desc">
               Instalación de dispositivos GPS para flotas, administración en Wialon, geocercas inteligentes y alertas.
             </p>
           </div>
@@ -719,10 +752,11 @@
             </div>
             <h3
               class="text-xl font-bold mb-3 text-white group-hover:text-[var(--primary-color)] transition"
+              data-i18n="services.s4.title"
             >
               Soporte IT, Redes &amp; CCTV
             </h3>
-            <p class="text-gray-300 text-sm md:text-base leading-relaxed">
+            <p class="text-gray-300 text-sm md:text-base leading-relaxed" data-i18n="services.s4.desc">
               Mantenimiento PC/Mac, sistemas operativos, cableado estructurado e instalación integral de cámaras CCTV.
             </p>
           </div>
@@ -742,13 +776,13 @@
             class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--primary-color)]/45 bg-[var(--primary-color)]/10 text-[var(--primary-color)] text-xs font-bold uppercase tracking-wider mb-3"
           >
             <i class="fa-solid fa-camera"></i>
-            Galería Técnica &amp; Registro de Trabajos
+            <span data-i18n="portfolio.eyebrow">Galería Técnica &amp; Registro de Trabajos</span>
           </div>
           <h2 class="text-3xl md:text-4xl font-extrabold text-white">
-            Portafolio de
-            <span class="text-[var(--primary-color)]">Trabajos Realizados</span>
+            <span data-i18n="portfolio.title1">Portafolio de</span>
+            <span class="text-[var(--primary-color)]" data-i18n="portfolio.title2">Trabajos Realizados</span>
           </h2>
-          <p class="text-gray-300 max-w-2xl mx-auto text-sm md:text-base mt-2 leading-relaxed">
+          <p class="text-gray-300 max-w-2xl mx-auto text-sm md:text-base mt-2 leading-relaxed" data-i18n="portfolio.desc">
             Selecciona cualquier tarjeta para abrir la galería fotográfica interactiva de intervenciones y diagnósticos.
           </p>
         </div>
@@ -763,14 +797,15 @@
             </div>
             <div>
               <h3 class="text-xl md:text-2xl font-extrabold text-white flex flex-wrap items-center gap-2.5">
-                Proyectos Internacionales
+                <span data-i18n="intl.title">Proyectos Internacionales</span>
                 <span
                   class="text-xs bg-[var(--primary-color)] text-white px-2.5 py-0.5 rounded-md font-mono font-bold tracking-wider"
+                  data-i18n="intl.badge"
                 >
                   2 PAÍSES
                 </span>
               </h3>
-              <p class="text-xs md:text-sm text-gray-400">
+              <p class="text-xs md:text-sm text-gray-400" data-i18n="intl.subtitle">
                 Implementaciones y operaciones técnicas en el exterior
               </p>
             </div>
@@ -810,7 +845,7 @@
                     >
                       Game Time Inc.
                     </h4>
-                    <p class="text-xs md:text-sm text-gray-300 font-mono mt-0.5">
+                    <p class="text-xs md:text-sm text-gray-300 font-mono mt-0.5" data-i18n="gt.role">
                       Técnico de Soporte IT y Operaciones
                     </p>
                   </div>
@@ -822,12 +857,12 @@
                       class="text-xs font-bold uppercase tracking-wider text-[var(--primary-color)] flex items-center gap-1.5"
                     >
                       <i class="fa-solid fa-screwdriver-wrench"></i>
-                      Operación Destacada
+                      <span data-i18n="gt.featured">Operación Destacada</span>
                     </span>
-                    <span class="text-xs font-mono text-gray-400">Centro de Entretenimiento</span>
+                    <span class="text-xs font-mono text-gray-400" data-i18n="gt.sector">Centro de Entretenimiento</span>
                   </div>
-                  <h5 class="text-base font-bold text-white mb-1">Infraestructura Arcade &amp; Redes</h5>
-                  <p class="text-gray-300 text-sm leading-relaxed">
+                  <h5 class="text-base font-bold text-white mb-1" data-i18n="gt.projTitle">Infraestructura Arcade &amp; Redes</h5>
+                  <p class="text-gray-300 text-sm leading-relaxed" data-i18n="gt.projDesc">
                     Soporte técnico preventivo a salas de entretenimiento y redes locales, diagnóstico de hardware
                     arcade, mantenimiento de sistemas operativos y control de inventarios tecnológicos.
                   </p>
@@ -837,13 +872,13 @@
                     class="bg-black/60 text-xs md:text-sm px-3 py-1 rounded-lg border border-white/10 text-gray-200 flex items-center gap-1.5 font-medium"
                   >
                     <i class="fa-solid fa-wrench text-[var(--primary-color)]"></i>
-                    Mantenimiento Arcade
+                    <span data-i18n="gt.tag1">Mantenimiento Arcade</span>
                   </span>
                   <span
                     class="bg-black/60 text-xs md:text-sm px-3 py-1 rounded-lg border border-white/10 text-gray-200 flex items-center gap-1.5 font-medium"
                   >
                     <i class="fa-solid fa-network-wired text-[var(--primary-color)]"></i>
-                    Redes &amp; Inventarios
+                    <span data-i18n="gt.tag2">Redes &amp; Inventarios</span>
                   </span>
                 </div>
               </div>
@@ -857,7 +892,7 @@
                   type="button"
                 >
                   <i class="fa-solid fa-camera"></i>
-                  Ver Galería
+                  <span data-i18n="btn.gallery">Ver Galería</span>
                 </button>
               </div>
             </article>
@@ -895,7 +930,7 @@
                     >
                       Epol Spa
                     </h4>
-                    <p class="text-xs md:text-sm text-gray-300 font-mono mt-0.5">
+                    <p class="text-xs md:text-sm text-gray-300 font-mono mt-0.5" data-i18n="epol.role">
                       Supervisor de Desarrollo Tecnológico y Soporte IT
                     </p>
                   </div>
@@ -907,7 +942,7 @@
                       class="text-xs font-bold uppercase tracking-wider text-[var(--primary-color)] flex items-center gap-1.5"
                     >
                       <i class="fa-solid fa-satellite-dish"></i>
-                      Proyecto Destacado
+                      <span data-i18n="epol.featured">Proyecto Destacado</span>
                     </span>
                     <a
                       class="text-xs font-mono text-orange-300 hover:text-white underline underline-offset-2 flex items-center gap-1 transition"
@@ -921,7 +956,7 @@
                     </a>
                   </div>
                   <h5 class="text-base font-bold text-white mb-1">Copiloto Virtual</h5>
-                  <p class="text-gray-300 text-sm leading-relaxed">
+                  <p class="text-gray-300 text-sm leading-relaxed" data-i18n-html="epol.projDesc">
                     Líder técnico en hardware y software de seguridad vial. Integración de alertas por voz automatizadas
                     mediante geocercas en plataforma <strong class="text-white font-semibold">Wialon</strong>, reduciendo
                     riesgos operativos.
@@ -932,13 +967,13 @@
                     class="bg-black/60 text-xs md:text-sm px-3 py-1 rounded-lg border border-white/10 text-gray-200 flex items-center gap-1.5 font-medium"
                   >
                     <i class="fa-solid fa-satellite text-[var(--primary-color)]"></i>
-                    Wialon &amp; Geocercas
+                    <span data-i18n="epol.tag1">Wialon &amp; Geocercas</span>
                   </span>
                   <span
                     class="bg-black/60 text-xs md:text-sm px-3 py-1 rounded-lg border border-white/10 text-gray-200 flex items-center gap-1.5 font-medium"
                   >
                     <i class="fa-solid fa-shield-halved text-[var(--primary-color)]"></i>
-                    Telemetría &amp; Seguridad Vial
+                    <span data-i18n="epol.tag2">Telemetría &amp; Seguridad Vial</span>
                   </span>
                 </div>
               </div>
@@ -952,7 +987,7 @@
                   type="button"
                 >
                   <i class="fa-solid fa-camera"></i>
-                  Ver Galería
+                  <span data-i18n="btn.gallery">Ver Galería</span>
                 </button>
               </div>
             </article>
@@ -970,14 +1005,15 @@
               </div>
               <div>
                 <h3 class="text-2xl md:text-3xl font-extrabold text-white flex flex-wrap items-center gap-3">
-                  Proyectos Nacionales
+                  <span data-i18n="nat.title">Proyectos Nacionales</span>
                   <span
                     class="text-xs md:text-sm bg-[var(--primary-color)] text-white px-3 py-1 rounded-md font-mono font-bold tracking-wider"
+                    data-i18n="nat.badge"
                   >
                     2 EMPRESAS · 7 SEDES
                   </span>
                 </h3>
-                <p class="text-sm md:text-base text-gray-400 mt-1">
+                <p class="text-sm md:text-base text-gray-400 mt-1" data-i18n="nat.subtitle">
                   Cobertura técnica en las principales ciudades del país
                 </p>
               </div>
@@ -986,7 +1022,7 @@
 
           <!-- Selector de Empresa (filtra las sedes visibles) -->
           <div class="flex flex-col items-center mb-7">
-            <span class="text-[11px] font-mono uppercase tracking-widest text-gray-400 mb-2.5">
+            <span class="text-[11px] font-mono uppercase tracking-widest text-gray-400 mb-2.5" data-i18n="nat.selectPrompt">
               Selecciona una empresa para ver sus sedes
             </span>
             <div
@@ -1004,7 +1040,7 @@
               >
                 <i class="fa-solid fa-gamepad"></i>
                 <span>Super Videomanía C.A.</span>
-                <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-black/30">3 sedes</span>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-black/30" data-i18n="nat.svmCount">3 sedes</span>
               </button>
               <button
                 aria-selected="false"
@@ -1015,7 +1051,7 @@
               >
                 <i class="fa-solid fa-trophy"></i>
                 <span>Mega Juegos C.A.</span>
-                <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-black/40">4 sedes</span>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-black/40" data-i18n="nat.mjCount">4 sedes</span>
               </button>
             </div>
           </div>
@@ -1057,7 +1093,7 @@
                 >
                   <i class="fa-solid fa-chevron-left"></i>
                 </button>
-                <span class="text-xs font-mono text-gray-400">Desliza o elige una sede</span>
+                <span class="text-xs font-mono text-gray-400" data-i18n="nat.swipeHint">Desliza o elige una sede</span>
                 <button
                   aria-label="Sede siguiente móvil"
                   class="w-11 h-10 rounded-xl bg-white/10 active:bg-[var(--primary-color)] border border-white/15 text-white flex items-center justify-center"
@@ -1081,7 +1117,7 @@
     >
       <div class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
       <div class="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-8 text-center fade-up">
-        <h2 class="text-3xl md:text-4xl font-extrabold mb-5 text-[var(--primary-color)]">Sobre Mí</h2>
+        <h2 class="text-3xl md:text-4xl font-extrabold mb-5 text-[var(--primary-color)]" data-i18n="about.title">Sobre Mí</h2>
         <div
           class="max-w-4xl mx-auto bg-[rgba(18,22,29,0.92)] p-6 md:p-8 rounded-3xl border border-[var(--primary-color)]/50 shadow-2xl backdrop-blur-md"
         >
@@ -1105,7 +1141,7 @@
               src="assets/img/perfilyo.jpg"
             />
           </div>
-          <p class="text-gray-200 mb-5 leading-relaxed text-sm md:text-base font-normal max-w-3xl mx-auto">
+          <p class="text-gray-200 mb-5 leading-relaxed text-sm md:text-base font-normal max-w-3xl mx-auto" data-i18n="about.bio">
             Técnico Especialista en Electrónica y Telecomunicaciones con sólida experiencia internacional en soporte IT,
             sistemas de geolocalización (GPS / Wialon) y mantenimiento de hardware de entretenimiento. Experto en
             diagnóstico electrónico a nivel de componentes, soldadura de placas, redes y servicio técnico de alta
@@ -1117,57 +1153,71 @@
             <div class="bg-black/50 border border-white/10 rounded-2xl p-3.5">
               <div class="text-xs uppercase tracking-wider font-bold text-[var(--primary-color)] mb-1 flex items-center gap-2">
                 <i class="fa-solid fa-briefcase"></i>
-                Trayectoria
+                <span data-i18n="about.expLabel">Trayectoria</span>
               </div>
-              <div class="text-white font-bold text-sm md:text-base">+15 años de experiencia</div>
-              <div class="text-gray-400 text-xs mt-0.5">Venezuela · Panamá · Chile</div>
+              <div class="text-white font-bold text-sm md:text-base" data-i18n="about.expVal">+15 años de experiencia</div>
+              <div class="text-gray-400 text-xs mt-0.5" data-i18n="about.expSub">Venezuela · Panamá · Chile</div>
             </div>
             <div class="bg-black/50 border border-white/10 rounded-2xl p-3.5">
               <div class="text-xs uppercase tracking-wider font-bold text-[var(--primary-color)] mb-1 flex items-center gap-2">
                 <i class="fa-solid fa-graduation-cap"></i>
-                Formación
+                <span data-i18n="about.eduLabel">Formación</span>
               </div>
-              <div class="text-white font-bold text-sm md:text-base">URBE — Ing. Electrónica</div>
-              <div class="text-gray-400 text-xs mt-0.5">y Telecomunicaciones (6 semestres)</div>
+              <div class="text-white font-bold text-sm md:text-base" data-i18n="about.eduVal">URBE — Ing. Electrónica</div>
+              <div class="text-gray-400 text-xs mt-0.5" data-i18n="about.eduSub">y Telecomunicaciones (6 semestres)</div>
             </div>
             <div class="bg-black/50 border border-white/10 rounded-2xl p-3.5">
               <div class="text-xs uppercase tracking-wider font-bold text-[var(--primary-color)] mb-1 flex items-center gap-2">
                 <i class="fa-solid fa-language"></i>
-                Idiomas
+                <span data-i18n="about.langLabel">Idiomas</span>
               </div>
-              <div class="text-white font-bold text-sm md:text-base">Inglés Avanzado</div>
-              <div class="text-gray-400 text-xs mt-0.5">Español Nativo · Portugués Básico</div>
+              <div class="text-white font-bold text-sm md:text-base" data-i18n="about.langVal">Inglés Avanzado</div>
+              <div class="text-gray-400 text-xs mt-0.5" data-i18n="about.langSub">Español Nativo · Portugués Básico</div>
             </div>
           </div>
 
           <!-- Especialidades -->
           <div class="flex flex-wrap justify-center gap-2 mb-6">
-            <span class="bg-black/60 border border-white/10 text-gray-200 text-xs px-3 py-1.5 rounded-full font-medium">
+            <span class="bg-black/60 border border-white/10 text-gray-200 text-xs px-3 py-1.5 rounded-full font-medium" data-i18n="about.spec1">
               Hardware Arcade
             </span>
-            <span class="bg-black/60 border border-white/10 text-gray-200 text-xs px-3 py-1.5 rounded-full font-medium">
+            <span class="bg-black/60 border border-white/10 text-gray-200 text-xs px-3 py-1.5 rounded-full font-medium" data-i18n="about.spec2">
               Soldadura &amp; Motherboards
             </span>
-            <span class="bg-black/60 border border-white/10 text-gray-200 text-xs px-3 py-1.5 rounded-full font-medium">
+            <span class="bg-black/60 border border-white/10 text-gray-200 text-xs px-3 py-1.5 rounded-full font-medium" data-i18n="about.spec3">
               Wialon &amp; Telemetría GPS
             </span>
-            <span class="bg-black/60 border border-white/10 text-gray-200 text-xs px-3 py-1.5 rounded-full font-medium">
+            <span class="bg-black/60 border border-white/10 text-gray-200 text-xs px-3 py-1.5 rounded-full font-medium" data-i18n="about.spec4">
               Redes &amp; Soporte IT
             </span>
-            <span class="bg-black/60 border border-white/10 text-gray-200 text-xs px-3 py-1.5 rounded-full font-medium">
+            <span class="bg-black/60 border border-white/10 text-gray-200 text-xs px-3 py-1.5 rounded-full font-medium" data-i18n="about.spec5">
               Liderazgo Técnico
             </span>
           </div>
 
-          <a
-            class="bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] px-7 py-3.5 rounded-xl text-sm md:text-base font-bold inline-flex items-center gap-2.5 text-white transition shadow-xl hover:shadow-[0_0_22px_var(--glow-color)]"
-            href="assets/PDF/CV_Jhonnathan_Medrano.pdf"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <i class="fa-solid fa-file-pdf text-lg"></i>
-            Ver Curriculum Vitae
-          </a>
+          <!-- Botones simétricos de CV (Español + Inglés; destaca el del idioma activo) -->
+          <div class="flex flex-col sm:flex-row justify-center items-center gap-3.5">
+            <a
+              class="w-full sm:w-auto bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] px-6 py-3.5 rounded-xl text-sm md:text-base font-bold inline-flex items-center justify-center gap-2.5 text-white transition shadow-xl hover:shadow-[0_0_22px_var(--glow-color)] border border-transparent"
+              href="assets/PDF/CV_Jhonnathan_Medrano.pdf"
+              id="aboutCvEsBtn"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <i class="fa-solid fa-file-pdf text-lg"></i>
+              <span>CV (Español)</span>
+            </a>
+            <a
+              class="w-full sm:w-auto bg-black/65 hover:bg-black/90 border border-[var(--primary-color)]/70 px-6 py-3.5 rounded-xl text-sm md:text-base font-bold inline-flex items-center justify-center gap-2.5 text-gray-100 hover:text-white transition shadow-lg"
+              href="assets/PDF/CV_Jhonnathan_Medrano_EN.pdf"
+              id="aboutCvEnBtn"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <i class="fa-solid fa-file-pdf text-lg text-[var(--primary-color)]"></i>
+              <span>Resume (English)</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -1178,19 +1228,19 @@
       id="contacto"
     >
       <div class="w-full max-w-5xl mx-auto px-6 md:px-8 text-center fade-up">
-        <span class="text-[var(--primary-color)] text-sm md:text-base font-bold tracking-widest uppercase mb-3 block">
+        <span class="text-[var(--primary-color)] text-sm md:text-base font-bold tracking-widest uppercase mb-3 block" data-i18n="contact.eyebrow">
           Comunicación Directa
         </span>
         <h2 class="text-3xl md:text-5xl font-extrabold mb-5 text-white">
-          ¿Tienes un proyecto o requieres
-          <span class="text-[var(--primary-color)]">soporte técnico?</span>
+          <span data-i18n="contact.title1">¿Tienes un proyecto o requieres</span>
+          <span class="text-[var(--primary-color)]" data-i18n="contact.title2">soporte técnico?</span>
         </h2>
-        <p class="text-gray-300 mb-4 max-w-2xl mx-auto text-base md:text-xl leading-relaxed">
+        <p class="text-gray-300 mb-4 max-w-2xl mx-auto text-base md:text-xl leading-relaxed" data-i18n="contact.desc">
           Atención personalizada para centros recreativos, empresas y locales comerciales.
         </p>
         <p class="text-gray-400 mb-10 text-sm md:text-base font-mono flex items-center justify-center gap-2">
           <i class="fa-solid fa-location-dot text-[var(--primary-color)]"></i>
-          Maracaibo, Venezuela · Atención Nacional e Internacional
+          <span data-i18n="contact.location">Maracaibo, Venezuela · Atención Nacional e Internacional</span>
         </p>
         <div class="flex flex-col sm:flex-row justify-center gap-5 max-w-xl mx-auto">
           <a
@@ -1200,14 +1250,14 @@
             target="_blank"
           >
             <i class="fa-brands fa-whatsapp text-2xl"></i>
-            WhatsApp Directo
+            <span data-i18n="contact.whatsapp">WhatsApp Directo</span>
           </a>
           <a
             class="flex-1 bg-[#151a22]/90 hover:bg-[#1e2530] border border-white/15 hover:border-[var(--primary-color)]/70 px-7 py-4 rounded-xl font-bold flex items-center justify-center gap-3 transition text-white text-base md:text-lg whitespace-nowrap"
             href="mailto:jmedranoa.86@gmail.com"
           >
             <i class="fa-solid fa-envelope text-2xl text-[var(--primary-color)]"></i>
-            Enviar Correo
+            <span data-i18n="contact.email">Enviar Correo</span>
           </a>
         </div>
       </div>
@@ -1217,7 +1267,7 @@
     <footer class="py-10 bg-black/85 backdrop-blur-md relative z-10 text-center text-gray-400 border-t border-white/10 text-sm md:text-base">
       <div class="max-w-7xl mx-auto px-6 md:px-8 flex flex-col sm:flex-row justify-between items-center gap-5">
         <div class="text-[var(--primary-color)] font-extrabold text-lg tracking-wider">JHONNATHAN MEDRANO</div>
-        <div class="text-gray-300">© 2026 Jhonnathan Medrano — Servicios Técnicos &amp; Arcade</div>
+        <div class="text-gray-300" data-i18n="footer.copy">© 2026 Jhonnathan Medrano — Servicios Técnicos &amp; Arcade</div>
         <div class="flex items-center gap-4 text-gray-300 text-2xl">
           <a
             aria-label="LinkedIn"
@@ -1248,7 +1298,7 @@
             type="button"
           >
             <i class="fa-solid fa-arrow-up text-xs"></i>
-            Volver arriba
+            <span data-i18n="footer.top">Volver arriba</span>
           </button>
         </div>
       </div>
@@ -2154,33 +2204,311 @@
         startAudio();
       })();
 
+      let currentLang = (() => {
+        try {
+          return localStorage.getItem("jm_lang") === "en" ? "en" : "es";
+        } catch (_) {
+          return "es";
+        }
+      })();
+
+      const CV_FILES = {
+        es: "assets/PDF/CV_Jhonnathan_Medrano.pdf",
+        en: "assets/PDF/CV_Jhonnathan_Medrano_EN.pdf",
+      };
+
+      const i18nDict = {
+        es: {
+          "brand.subtitle": "Electrónica · Arcade · GPS",
+          "nav.services": "Servicios",
+          "nav.portfolio": "Portafolio",
+          "nav.about": "Sobre Mí",
+          "nav.contact": "Contacto",
+          "header.cv": "CV",
+          "mobile.cv": "Ver CV (ES)",
+          "hero.badge": "Soporte Técnico Internacional & Nacional",
+          "hero.title1": "Soluciones Técnicas &",
+          "hero.title2": "Arcade",
+          "hero.desc":
+            "Especialista en mantenimiento de hardware de entretenimiento, telecomunicaciones y soporte IT de alto rendimiento para tu negocio.",
+          "hero.cta1": "Ver Portafolio & Galería",
+          "hero.cta2": "Contactar ahora",
+          "services.eyebrow": "Especialidades & Diagnóstico",
+          "services.title1": "Servicios",
+          "services.title2": "Técnicos",
+          "services.s1.title": "Máquinas Arcade",
+          "services.s1.desc":
+            "Restauración de chasises, fuentes de poder, calibración de monitores CRT/LCD y mantenimiento de salas.",
+          "services.s2.title": "Electrónica & Soldadura",
+          "services.s2.desc":
+            "Diagnóstico a nivel de componentes, soldadura y reparación de motherboards, placas y fuentes conmutadas.",
+          "services.s3.title": "GPS & Telemetría",
+          "services.s3.desc":
+            "Instalación de dispositivos GPS para flotas, administración en Wialon, geocercas inteligentes y alertas.",
+          "services.s4.title": "Soporte IT, Redes & CCTV",
+          "services.s4.desc":
+            "Mantenimiento PC/Mac, sistemas operativos, cableado estructurado e instalación integral de cámaras CCTV.",
+          "portfolio.eyebrow": "Galería Técnica & Registro de Trabajos",
+          "portfolio.title1": "Portafolio de",
+          "portfolio.title2": "Trabajos Realizados",
+          "portfolio.desc":
+            "Selecciona cualquier tarjeta para abrir la galería fotográfica interactiva de intervenciones y diagnósticos.",
+          "intl.title": "Proyectos Internacionales",
+          "intl.badge": "2 PAÍSES",
+          "intl.subtitle": "Implementaciones y operaciones técnicas en el exterior",
+          "gt.role": "Técnico de Soporte IT y Operaciones",
+          "gt.featured": "Operación Destacada",
+          "gt.sector": "Centro de Entretenimiento",
+          "gt.projTitle": "Infraestructura Arcade & Redes",
+          "gt.projDesc":
+            "Soporte técnico preventivo a salas de entretenimiento y redes locales, diagnóstico de hardware arcade, mantenimiento de sistemas operativos y control de inventarios tecnológicos.",
+          "gt.tag1": "Mantenimiento Arcade",
+          "gt.tag2": "Redes & Inventarios",
+          "epol.role": "Supervisor de Desarrollo Tecnológico y Soporte IT",
+          "epol.featured": "Proyecto Destacado",
+          "epol.projDesc":
+            'Líder técnico en hardware y software de seguridad vial. Integración de alertas por voz automatizadas mediante geocercas en plataforma <strong class="text-white font-semibold">Wialon</strong>, reduciendo riesgos operativos.',
+          "epol.tag1": "Wialon & Geocercas",
+          "epol.tag2": "Telemetría & Seguridad Vial",
+          "btn.gallery": "Ver Galería",
+          "nat.title": "Proyectos Nacionales",
+          "nat.badge": "2 EMPRESAS · 7 SEDES",
+          "nat.subtitle": "Cobertura técnica en las principales ciudades del país",
+          "nat.selectPrompt": "Selecciona una empresa para ver sus sedes",
+          "nat.svmCount": "3 sedes",
+          "nat.mjCount": "4 sedes",
+          "nat.swipeHint": "Desliza o elige una sede",
+          "about.title": "Sobre Mí",
+          "about.bio":
+            "Técnico Especialista en Electrónica y Telecomunicaciones con sólida experiencia internacional en soporte IT, sistemas de geolocalización (GPS / Wialon) y mantenimiento de hardware de entretenimiento. Experto en diagnóstico electrónico a nivel de componentes, soldadura de placas, redes y servicio técnico de alta calidad.",
+          "about.expLabel": "Trayectoria",
+          "about.expVal": "+15 años de experiencia",
+          "about.expSub": "Venezuela · Panamá · Chile",
+          "about.eduLabel": "Formación",
+          "about.eduVal": "URBE — Ing. Electrónica",
+          "about.eduSub": "y Telecomunicaciones (6 semestres)",
+          "about.langLabel": "Idiomas",
+          "about.langVal": "Inglés Avanzado",
+          "about.langSub": "Español Nativo · Portugués Básico",
+          "about.spec1": "Hardware Arcade",
+          "about.spec2": "Soldadura & Motherboards",
+          "about.spec3": "Wialon & Telemetría GPS",
+          "about.spec4": "Redes & Soporte IT",
+          "about.spec5": "Liderazgo Técnico",
+          "contact.eyebrow": "Comunicación Directa",
+          "contact.title1": "¿Tienes un proyecto o requieres",
+          "contact.title2": "soporte técnico?",
+          "contact.desc": "Atención personalizada para centros recreativos, empresas y locales comerciales.",
+          "contact.location": "Maracaibo, Venezuela · Atención Nacional e Internacional",
+          "contact.whatsapp": "WhatsApp Directo",
+          "contact.email": "Enviar Correo",
+          "footer.copy": "© 2026 Jhonnathan Medrano — Servicios Técnicos & Arcade",
+          "footer.top": "Volver arriba",
+        },
+        en: {
+          "brand.subtitle": "Electronics · Arcade · GPS",
+          "nav.services": "Services",
+          "nav.portfolio": "Portfolio",
+          "nav.about": "About Me",
+          "nav.contact": "Contact",
+          "header.cv": "Resume",
+          "mobile.cv": "Resume (EN)",
+          "hero.badge": "International & National Technical Support",
+          "hero.title1": "Technical &",
+          "hero.title2": "Arcade Solutions",
+          "hero.desc":
+            "Specialist in entertainment hardware maintenance, telecommunications, and high-performance IT support for your business.",
+          "hero.cta1": "View Portfolio & Gallery",
+          "hero.cta2": "Contact Now",
+          "services.eyebrow": "Specialties & Diagnostics",
+          "services.title1": "Technical",
+          "services.title2": "Services",
+          "services.s1.title": "Arcade Machines",
+          "services.s1.desc":
+            "Chassis restoration, power supplies, CRT/LCD monitor calibration, and full arcade floor maintenance.",
+          "services.s2.title": "Electronics & Soldering",
+          "services.s2.desc":
+            "Component-level diagnostics, board soldering, and repair of motherboards, PCBs, and switching power supplies.",
+          "services.s3.title": "GPS & Telemetry",
+          "services.s3.desc":
+            "Fleet GPS hardware installation, Wialon platform administration, smart geofences, and real-time alerts.",
+          "services.s4.title": "IT Support, Networks & CCTV",
+          "services.s4.desc":
+            "PC/Mac maintenance, operating systems, structured cabling, and end-to-end CCTV camera installations.",
+          "portfolio.eyebrow": "Technical Gallery & Field Log",
+          "portfolio.title1": "Portfolio of",
+          "portfolio.title2": "Completed Projects",
+          "portfolio.desc":
+            "Select any card to open the interactive photo gallery of technical interventions and diagnostics.",
+          "intl.title": "International Projects",
+          "intl.badge": "2 COUNTRIES",
+          "intl.subtitle": "Technical implementations and field operations abroad",
+          "gt.role": "IT Support & Operations Technician",
+          "gt.featured": "Featured Operation",
+          "gt.sector": "Entertainment Center",
+          "gt.projTitle": "Arcade Infrastructure & Networks",
+          "gt.projDesc":
+            "Preventive technical support for entertainment venues and local networks, arcade hardware diagnostics, operating system maintenance, and tech inventory control.",
+          "gt.tag1": "Arcade Maintenance",
+          "gt.tag2": "Networks & Inventory",
+          "epol.role": "Technology Development & IT Support Supervisor",
+          "epol.featured": "Featured Project",
+          "epol.projDesc":
+            'Technical lead in road-safety hardware and software. Integration of automated voice alerts via geofences on the <strong class="text-white font-semibold">Wialon</strong> platform, reducing operational risks.',
+          "epol.tag1": "Wialon & Geofences",
+          "epol.tag2": "Telemetry & Road Safety",
+          "btn.gallery": "View Gallery",
+          "nat.title": "National Projects",
+          "nat.badge": "2 COMPANIES · 7 LOCATIONS",
+          "nat.subtitle": "Technical coverage across the country's major cities",
+          "nat.selectPrompt": "Select a company to view its locations",
+          "nat.svmCount": "3 locations",
+          "nat.mjCount": "4 locations",
+          "nat.swipeHint": "Swipe or choose a location",
+          "about.title": "About Me",
+          "about.bio":
+            "Electronics & Telecommunications Technical Specialist with strong international experience in IT support, GPS geolocation systems (Wialon), and entertainment hardware maintenance. Expert in component-level diagnostics, PCB soldering, networking, and high-reliability technical service.",
+          "about.expLabel": "Experience",
+          "about.expVal": "15+ years of experience",
+          "about.expSub": "Venezuela · Panama · Chile",
+          "about.eduLabel": "Education",
+          "about.eduVal": "URBE — Electronics Eng.",
+          "about.eduSub": "& Telecommunications (6 semesters)",
+          "about.langLabel": "Languages",
+          "about.langVal": "Advanced English",
+          "about.langSub": "Native Spanish · Basic Portuguese",
+          "about.spec1": "Arcade Hardware",
+          "about.spec2": "Soldering & Motherboards",
+          "about.spec3": "Wialon & GPS Telemetry",
+          "about.spec4": "Networks & IT Support",
+          "about.spec5": "Technical Leadership",
+          "contact.eyebrow": "Direct Communication",
+          "contact.title1": "Have a project or need",
+          "contact.title2": "technical support?",
+          "contact.desc": "Personalized service for entertainment centers, businesses, and commercial venues.",
+          "contact.location": "Maracaibo, Venezuela · National & International Support",
+          "contact.whatsapp": "Direct WhatsApp",
+          "contact.email": "Send Email",
+          "footer.copy": "© 2026 Jhonnathan Medrano — Technical & Arcade Services",
+          "footer.top": "Back to top",
+        },
+      };
+
+      const branchTranslationsEn = {
+        "videomania-maracaibo": {
+          badge: "2008 – 2016",
+          subtitle: "Plant Electronics & Support Technician",
+          desc: "Electronic diagnostics, soldering and repair of mainboards (motherboards), display power supplies, and preventive maintenance of arcade machines.",
+          tags: ["Power Supplies", "JAMMA Boards"],
+        },
+        "videomania-caracas": {
+          badge: "Central Branch",
+          subtitle: "Systems & Electromechanics",
+          desc: "Continuous technical support for venue infrastructure, interactive simulators, and high-traffic electromechanical systems.",
+          tags: ["Shooting Simulators", "Motors & Sensors"],
+        },
+        "videomania-valencia": {
+          badge: "Carabobo Branch",
+          subtitle: "CRT Calibration & Displays",
+          desc: "CRT/LCD monitor calibration, JAMMA harness rewiring, and fine-tuning of audio, convergence, and controls.",
+          tags: ['29" CRT Monitors', "Convergence & Geometry"],
+        },
+        "megajuegos-maracaibo": {
+          badge: "Zulia Branch",
+          subtitle: "Full Maintenance & Diagnostics",
+          desc: "Comprehensive on-floor technical support, PCB diagnostics, arcade equipment upgrades, and full operational commissioning.",
+          tags: ["PCB Diagnostics", "Arcade Hardware"],
+        },
+        "megajuegos-barinas": {
+          badge: "Barinas Branch",
+          subtitle: "Electrical Safety & On-Site",
+          desc: "On-site technical assistance, replacement of electronic components, relays, contactors, and electrical safety verification.",
+          tags: ["Grounding Systems", "Relays & Contactors"],
+        },
+        "megajuegos-barquisimeto": {
+          badge: "Lara Branch",
+          subtitle: "Coin Systems & Hardware",
+          desc: "Arcade hardware repair, coin/bill validator integration, and technical inspection of power distribution lines.",
+          tags: ["Digital Bill Acceptors", "Electrical Protection"],
+        },
+        "megajuegos-maracay": {
+          badge: "Aragua Branch",
+          subtitle: "Simulation & Redemption",
+          desc: "Refurbishment and corrective service for skill machines, racing simulators, Airhockey tables, and redemption units.",
+          tags: ["Ticket Dispensers", "Servomotors"],
+        },
+      };
+
       // BASE DE DATOS DE FOTOGRAFÍAS POR PROYECTO (sincronizada automáticamente con assets/gallery-manifest.json)
       const knownPhotoCaptions = {
-        "copi.jpg": "Copiloto Virtual con funciones de telemetría.",
-        "copi2.jpeg": "Copiloto Virtual 2.0 integrado anti-intervenciones.",
-        "copi3.jpg": "Instalación de Copiloto Virtual en vehículos pesados.",
-        "copi4.jpeg": "Instalación de GPS en maquinaria pesada.",
-        "epol.jpg": "Certificación técnica de operación bajo condiciones de alta demanda en minería.",
-        "svm1.jpg": "Actualización de software para juegos de carrera Mario Kart.",
-        "svm2.jpg": "Mantenimiento preventivo en sala Super Bikes 2.",
-        "svm3.jpeg": "Software actualizado y construcción de máquinas de baile.",
-        "svm4.jpeg": "Actualización de juego de carreras Cruis'n Blast.",
-        "MJMcy.jpg": "Acondicionamiento y actualización de sala de videojuegos (antes Super Máquinas).",
-        "MJMcy2.jpg": "Modificación de mesa Airhockey Dynamo a una versión con iluminación LED.",
-        "MJMcy3.jpg": "Restauración de máquina de peleas a Ultra Street Fighter IV ACE.",
-        "MJMcy4.jpg": "Restauración y transformación de máquina Alien a Transformers Human Alliance.",
+        "copi.jpg": {
+          es: "Copiloto Virtual con funciones de telemetría.",
+          en: "Virtual Co-Pilot with telemetry capabilities.",
+        },
+        "copi2.jpeg": {
+          es: "Copiloto Virtual 2.0 integrado anti-intervenciones.",
+          en: "Virtual Co-Pilot 2.0 with tamper-resistant integration.",
+        },
+        "copi3.jpg": {
+          es: "Instalación de Copiloto Virtual en vehículos pesados.",
+          en: "Virtual Co-Pilot installation in heavy-duty vehicles.",
+        },
+        "copi4.jpeg": {
+          es: "Instalación de GPS en maquinaria pesada.",
+          en: "GPS telemetry installation in heavy machinery.",
+        },
+        "epol.jpg": {
+          es: "Certificación técnica de operación bajo condiciones de alta demanda en minería.",
+          en: "Technical operational certification under high-demand mining conditions.",
+        },
+        "svm1.jpg": {
+          es: "Actualización de software para juegos de carrera Mario Kart.",
+          en: "Software upgrade for Mario Kart racing cabinets.",
+        },
+        "svm2.jpg": {
+          es: "Mantenimiento preventivo en sala Super Bikes 2.",
+          en: "Preventive maintenance on Super Bikes 2 arcade floor.",
+        },
+        "svm3.jpeg": {
+          es: "Software actualizado y construcción de máquinas de baile.",
+          en: "Updated software and custom build of dance machines.",
+        },
+        "svm4.jpeg": {
+          es: "Actualización de juego de carreras Cruis'n Blast.",
+          en: "Upgrade and servicing of Cruis'n Blast racing cabinet.",
+        },
+        "MJMcy.jpg": {
+          es: "Acondicionamiento y actualización de sala de videojuegos (antes Super Máquinas).",
+          en: "Renovation and upgrade of arcade venue (formerly Super Máquinas).",
+        },
+        "MJMcy2.jpg": {
+          es: "Modificación de mesa Airhockey Dynamo a una versión con iluminación LED.",
+          en: "Modification of Dynamo Airhockey table with custom LED lighting.",
+        },
+        "MJMcy3.jpg": {
+          es: "Restauración de máquina de peleas a Ultra Street Fighter IV ACE.",
+          en: "Fighting cabinet restoration to Ultra Street Fighter IV ACE.",
+        },
+        "MJMcy4.jpg": {
+          es: "Restauración y transformación de máquina Alien a Transformers Human Alliance.",
+          en: "Restoration and conversion of Alien cabinet into Transformers Human Alliance.",
+        },
       };
 
       function buildCaptionFromFilename(src, project) {
         const fileName = (src.split("/").pop() || "").trim();
-        if (knownPhotoCaptions[fileName]) return knownPhotoCaptions[fileName];
+        if (knownPhotoCaptions[fileName]) {
+          return knownPhotoCaptions[fileName][currentLang] || knownPhotoCaptions[fileName].es;
+        }
         const clean = fileName
           .replace(/\.[^/.]+$/, "")
           .replace(/[_-]+/g, " ")
           .replace(/\s+/g, " ")
           .trim();
         if (!clean || /^[a-z]{0,4}\d+$/i.test(clean) || /^img\s*\d+/i.test(clean)) {
-          return `Registro técnico — ${project.title} (${project.location}).`;
+          return currentLang === "en"
+            ? `Technical log — ${project.title} (${project.location}).`
+            : `Registro técnico — ${project.title} (${project.location}).`;
         }
         return clean.charAt(0).toUpperCase() + clean.slice(1);
       }
@@ -2330,7 +2658,8 @@
       };
 
       function formatPhotoCountLabel(count) {
-        if (count === 0) return "Próximamente";
+        if (count === 0) return currentLang === "en" ? "Coming Soon" : "Próximamente";
+        if (currentLang === "en") return `${count} ${count === 1 ? "Photo" : "Photos"}`;
         return `${count} ${count === 1 ? "Fotografía" : "Fotografías"}`;
       }
 
@@ -2556,10 +2885,10 @@
           });
         }
 
-        function renderCompanyCarousel(companyId) {
+        function renderCompanyCarousel(companyId, keepIndex = false) {
           activeCompany = companyId;
           activeBranches = nationalBranchesByCompany[companyId] || [];
-          activeIdx = 0;
+          if (!keepIndex || activeIdx >= activeBranches.length) activeIdx = 0;
           stage.innerHTML = "";
           pillsWrap.innerHTML = "";
           cardEls = [];
@@ -2574,7 +2903,17 @@
             tab.classList.toggle("border-white/10", !isSelected);
           });
 
+          const viewGalleryLabel = (i18nDict[currentLang] && i18nDict[currentLang]["btn.gallery"]) || "Ver Galería";
+
           activeBranches.forEach((item, idx) => {
+            const tr = currentLang === "en" ? branchTranslationsEn[item.key] : null;
+            const badgeText = tr ? tr.badge : item.badge;
+            const subtitleText = tr ? tr.subtitle : item.subtitle;
+            const descText = tr ? tr.desc : item.desc;
+            const tagsList = item.tags.map((t, ti) => ({
+              icon: t.icon,
+              label: tr && tr.tags[ti] ? tr.tags[ti] : t.label,
+            }));
             const count = galleryData[item.key] ? galleryData[item.key].photos.length : 0;
             const card = document.createElement("article");
             card.className =
@@ -2585,7 +2924,7 @@
                   <span class="tech-tag"><i class="fa-solid fa-location-dot"></i> ${item.location}</span>
                   <span class="text-xs font-mono text-gray-300 bg-black/65 px-2.5 py-1 rounded-lg border border-white/10 flex items-center gap-1.5 font-semibold">
                     <span class="w-1.5 h-1.5 rounded-full bg-[var(--primary-color)]"></span>
-                    ${item.badge}
+                    ${badgeText}
                   </span>
                 </div>
                 <div class="flex items-start gap-3.5 mb-4">
@@ -2594,12 +2933,12 @@
                   </div>
                   <div>
                     <h4 class="text-xl md:text-2xl font-bold text-white leading-tight">${item.company}</h4>
-                    <p class="text-xs md:text-sm text-gray-300 font-mono mt-0.5">${item.subtitle}</p>
+                    <p class="text-xs md:text-sm text-gray-300 font-mono mt-0.5">${subtitleText}</p>
                   </div>
                 </div>
-                <p class="text-gray-200 text-sm md:text-base leading-relaxed mb-5">${item.desc}</p>
+                <p class="text-gray-200 text-sm md:text-base leading-relaxed mb-5">${descText}</p>
                 <div class="flex flex-wrap gap-2 mb-5">
-                  ${item.tags
+                  ${tagsList
                     .map(
                       (t) =>
                         `<span class="bg-black/60 text-xs md:text-sm px-3 py-1 rounded-lg border border-white/10 text-gray-200 flex items-center gap-1.5"><i class="${t.icon} text-[var(--primary-color)]"></i> ${t.label}</span>`,
@@ -2614,7 +2953,7 @@
                 </span>
                 <button class="cf-open-btn inline-flex items-center gap-2 bg-[var(--primary-color)] hover:bg-[var(--primary-hover)] text-white text-xs md:text-sm font-bold px-4 py-2 rounded-xl transition shadow cursor-pointer" type="button">
                   <i class="fa-solid fa-camera"></i>
-                  Ver Galería
+                  ${viewGalleryLabel}
                 </button>
               </div>
             `;
@@ -2701,11 +3040,96 @@
           layoutCarousel();
         });
 
+        window.refreshNationalCarousel = () => renderCompanyCarousel(activeCompany, true);
         renderCompanyCarousel(activeCompany);
       })();
 
-      // Sincronizar contadores iniciales y luego actualizar automáticamente desde el manifest
-      syncAllPhotoCounts();
+      function applyLanguage(lang) {
+        currentLang = lang === "en" ? "en" : "es";
+        document.documentElement.lang = currentLang;
+        try {
+          localStorage.setItem("jm_lang", currentLang);
+        } catch (_) {}
+
+        const dict = i18nDict[currentLang] || i18nDict.es;
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-html");
+          if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+
+        // Actualizar botones del selector ES / EN
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          const active = btn.getAttribute("data-lang") === currentLang;
+          btn.setAttribute("aria-pressed", String(active));
+          btn.classList.toggle("bg-[var(--primary-color)]", active);
+          btn.classList.toggle("text-white", active);
+          btn.classList.toggle("text-gray-300", !active);
+        });
+
+        // Actualizar automáticamente los enlaces de CV del Header y Menú Móvil según el idioma
+        const cvHref = CV_FILES[currentLang];
+        document.querySelectorAll("[data-cv-link]").forEach((link) => {
+          link.setAttribute("href", cvHref);
+          link.title =
+            currentLang === "en" ? "Open Resume (English PDF)" : "Abrir Curriculum Vitae (PDF en Español)";
+        });
+
+        // Resaltar en Sobre Mí el botón del CV que coincide con el idioma activo
+        const aboutEs = document.getElementById("aboutCvEsBtn");
+        const aboutEn = document.getElementById("aboutCvEnBtn");
+        if (aboutEs && aboutEn) {
+          const primaryClasses = [
+            "bg-[var(--primary-color)]",
+            "hover:bg-[var(--primary-hover)]",
+            "text-white",
+            "shadow-xl",
+            "hover:shadow-[0_0_22px_var(--glow-color)]",
+            "border-transparent",
+          ];
+          const secondaryClasses = [
+            "bg-black/65",
+            "hover:bg-black/90",
+            "border-[var(--primary-color)]/70",
+            "text-gray-100",
+            "hover:text-white",
+            "shadow-lg",
+          ];
+          const setBtnStyle = (btn, isPrimary) => {
+            primaryClasses.forEach((c) => btn.classList.toggle(c, isPrimary));
+            secondaryClasses.forEach((c) => btn.classList.toggle(c, !isPrimary));
+            const icon = btn.querySelector("i");
+            if (icon) icon.classList.toggle("text-[var(--primary-color)]", !isPrimary);
+          };
+          setBtnStyle(aboutEs, currentLang === "es");
+          setBtnStyle(aboutEn, currentLang === "en");
+        }
+
+        // Actualizar subtítulos de fotos ya cargadas al idioma activo
+        Object.keys(galleryData).forEach((key) => {
+          const project = galleryData[key];
+          project.photos.forEach((p) => {
+            p.caption = buildCaptionFromFilename(p.src, project);
+          });
+        });
+
+        if (typeof window.refreshNationalCarousel === "function") {
+          window.refreshNationalCarousel();
+        }
+        syncAllPhotoCounts();
+      }
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyLanguage(btn.getAttribute("data-lang"));
+        });
+      });
+
+      // Aplicar idioma inicial y luego actualizar fotos desde el manifest
+      applyLanguage(currentLang);
       loadGalleryManifest();
 
       // Soporte de teclado (Enter / Espacio) en tarjetas de portafolio
@@ -2783,7 +3207,10 @@
 
         modalCaption.parentElement.classList.remove("hidden");
         modalCaption.querySelector("span").textContent = photo.caption;
-        modalCounter.textContent = `Foto ${currentPhotoIndex + 1} de ${project.photos.length}`;
+        modalCounter.textContent =
+          currentLang === "en"
+            ? `Photo ${currentPhotoIndex + 1} of ${project.photos.length}`
+            : `Foto ${currentPhotoIndex + 1} de ${project.photos.length}`;
 
         const thumbBtns = modalThumbnails.querySelectorAll("button");
         thumbBtns.forEach((btn, idx) => {
@@ -2812,9 +3239,14 @@
           modalMainImage.classList.add("hidden");
           modalEmptyState.classList.remove("hidden");
           modalEmptyState.classList.add("flex");
-          modalEmptyHint.textContent = `Aún no hay fotografías en ${project.title} — ${project.location}. Sube imágenes a assets/img/galerias/${project.folder}/ para mostrarlas automáticamente.`;
+          const emptyTitle = modalEmptyState.querySelector("h5");
+          if (emptyTitle) emptyTitle.textContent = currentLang === "en" ? "Gallery in preparation" : "Galería en preparación";
+          modalEmptyHint.textContent =
+            currentLang === "en"
+              ? `No photos uploaded yet for ${project.title} — ${project.location}. Drop images in assets/img/galerias/${project.folder}/ to publish them automatically.`
+              : `Aún no hay fotografías en ${project.title} — ${project.location}. Sube imágenes a assets/img/galerias/${project.folder}/ para mostrarlas automáticamente.`;
           modalCaption.parentElement.classList.add("hidden");
-          modalCounter.textContent = "0 fotos";
+          modalCounter.textContent = currentLang === "en" ? "0 photos" : "0 fotos";
           prevBtn.classList.add("hidden");
           nextBtn.classList.add("hidden");
           return;
@@ -2849,7 +3281,12 @@
         currentPhotoIndex = 0;
 
         modalTitle.textContent = project.title;
-        modalBadge.textContent = project.category;
+        modalBadge.textContent =
+          currentLang === "en"
+            ? project.category === "Internacional"
+              ? "International"
+              : "National"
+            : project.category;
         modalLocation.innerHTML = `<i class="fa-solid fa-location-dot text-[var(--primary-color)] text-xs"></i> ${project.location}`;
 
         modalThumbnails.innerHTML = "";
