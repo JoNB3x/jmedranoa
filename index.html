@@ -426,6 +426,27 @@
         }
       }
 
+      /* Easter Egg #2: Dancing Jesus (deslizamiento lateral derecho) */
+      .sunshine-egg {
+        transform: translateX(130%);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.4s ease;
+      }
+      .sunshine-egg.active {
+        transform: translateX(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .sunshine-egg {
+          transition: none;
+        }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         html {
           scroll-behavior: auto;
@@ -1157,10 +1178,11 @@
         <div
           class="max-w-4xl mx-auto bg-[rgba(18,22,29,0.92)] p-6 md:p-8 rounded-3xl border border-[var(--primary-color)]/50 shadow-2xl backdrop-blur-md"
         >
-          <div class="flex justify-center mb-5">
+          <div class="relative flex justify-center mb-5">
             <img
               alt="Jhonnathan Medrano"
-              class="w-32 h-32 md:w-36 md:h-36 rounded-full border-2 border-[var(--primary-color)] shadow-[0_0_24px_rgba(255,79,0,0.28)] object-cover object-top bg-[#151a22]"
+              class="w-32 h-32 md:w-36 md:h-36 rounded-full border-2 border-[var(--primary-color)] shadow-[0_0_24px_rgba(255,79,0,0.28)] object-cover object-top bg-[#151a22] cursor-pointer select-none transition hover:scale-[1.03]"
+              id="aboutAvatar"
               onerror="
                 if (!this.dataset.f1) {
                   this.dataset.f1 = 1;
@@ -1176,6 +1198,13 @@
               "
               src="assets/img/perfilyo.jpg"
             />
+            <!-- Pista 8-bit oculta (1er y 2do clic en la foto de Sobre Mí) -->
+            <div
+              aria-live="polite"
+              class="retro-hint absolute -top-12 left-1/2 -translate-x-1/2 z-30 px-3.5 py-2 rounded-sm hidden"
+              id="aboutRetroHint"
+              role="status"
+            ></div>
           </div>
           <p class="text-gray-200 mb-5 leading-relaxed text-sm md:text-base font-normal max-w-3xl mx-auto" data-i18n="about.bio">
             Técnico Especialista en Electrónica y Telecomunicaciones con sólida experiencia internacional en soporte IT,
@@ -4044,6 +4073,162 @@
         bindHold(rightBtn, "right");
         bindHold(fireBtn, "fire");
       })();
+
+      // =========================================================
+      // EASTER EGG #2: 3 CLICS EN LA FOTO DE SOBRE MÍ
+      // =========================================================
+      document.addEventListener("DOMContentLoaded", function () {
+        const aboutAvatar = document.getElementById("aboutAvatar");
+        const aboutHint = document.getElementById("aboutRetroHint");
+        const eggWrap = document.getElementById("sunshineEgg");
+        const eggImg = document.getElementById("sunshineGif");
+        const eggCloseBtn = document.getElementById("sunshineCloseBtn");
+        const eggAudio = document.getElementById("sunshineAudio");
+        const bgAudio = document.getElementById("bgAudio");
+        if (!aboutAvatar || !eggWrap || !eggAudio) return;
+
+        let clickCount = 0;
+        let clickResetTimer = null;
+        let hintTimer = null;
+        let savedBgVol = null;
+        let chirpCtx = null;
+
+        function playMiniChirp(freq1, freq2) {
+          try {
+            if (!chirpCtx) {
+              const AC = window.AudioContext || window.webkitAudioContext;
+              if (!AC) return;
+              chirpCtx = new AC();
+            }
+            if (chirpCtx.state === "suspended") chirpCtx.resume();
+            const now = chirpCtx.currentTime;
+            const osc = chirpCtx.createOscillator();
+            const gain = chirpCtx.createGain();
+            osc.type = "square";
+            osc.frequency.setValueAtTime(freq1, now);
+            osc.frequency.setValueAtTime(freq2, now + 0.06);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+            osc.connect(gain);
+            gain.connect(chirpCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.15);
+          } catch (_) {}
+        }
+
+        function showAboutHint(text) {
+          if (!aboutHint) return;
+          clearTimeout(hintTimer);
+          aboutHint.textContent = text;
+          aboutHint.classList.remove("hidden");
+          requestAnimationFrame(() => aboutHint.classList.add("visible"));
+          hintTimer = setTimeout(() => {
+            aboutHint.classList.remove("visible");
+            setTimeout(() => aboutHint.classList.add("hidden"), 200);
+          }, 2100);
+        }
+
+        function hideAboutHint() {
+          if (!aboutHint) return;
+          clearTimeout(hintTimer);
+          aboutHint.classList.remove("visible");
+          aboutHint.classList.add("hidden");
+        }
+
+        function duckBackground(enable) {
+          if (!bgAudio) return;
+          if (enable) {
+            if (savedBgVol === null) savedBgVol = bgAudio.volume;
+            if (!bgAudio.paused) bgAudio.volume = Math.min(bgAudio.volume, 0.06);
+          } else if (savedBgVol !== null) {
+            bgAudio.volume = savedBgVol;
+            savedBgVol = null;
+          }
+        }
+
+        function closeSunshineEgg() {
+          eggWrap.classList.remove("active");
+          eggAudio.pause();
+          eggAudio.currentTime = 0;
+          duckBackground(false);
+        }
+
+        function triggerSunshineEgg() {
+          hideAboutHint();
+          if (eggImg && !eggImg.getAttribute("src")) {
+            eggImg.setAttribute("src", "assets/img/DancingJesus.gif");
+          }
+          duckBackground(true);
+          eggWrap.classList.add("active");
+          eggAudio.currentTime = 0;
+          eggAudio.volume = 0.78;
+          const p = eggAudio.play();
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        }
+
+        aboutAvatar.addEventListener("click", (e) => {
+          e.stopPropagation();
+          clickCount += 1;
+          clearTimeout(clickResetTimer);
+          clickResetTimer = setTimeout(() => {
+            clickCount = 0;
+          }, 2600);
+
+          const isEn = document.documentElement.lang === "en";
+          if (clickCount === 1) {
+            playMiniChirp(440, 554);
+            showAboutHint(isEn ? "Feel the\nvibe...?" : "¿Sientes la\nvibra...?");
+          } else if (clickCount === 2) {
+            playMiniChirp(554, 740);
+            showAboutHint(isEn ? "One more click\nfor a miracle!" : "¡Un clic más\npara el milagro!");
+          } else if (clickCount >= 3) {
+            clickCount = 0;
+            clearTimeout(clickResetTimer);
+            playMiniChirp(740, 988);
+            triggerSunshineEgg();
+          }
+        });
+
+        eggAudio.addEventListener("ended", closeSunshineEgg);
+        if (eggCloseBtn) {
+          eggCloseBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            closeSunshineEgg();
+          });
+        }
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && eggWrap.classList.contains("active")) {
+            closeSunshineEgg();
+          }
+        });
+      });
     </script>
+
+    <!-- EASTER EGG #2: PANEL LATERAL DERECHO (DANCING JESUS + WALKING ON SUNSHINE) -->
+    <div
+      aria-live="polite"
+      class="sunshine-egg fixed right-3 bottom-4 sm:right-6 sm:bottom-6 z-50 flex flex-col items-end"
+      id="sunshineEgg"
+    >
+      <div
+        class="relative rounded-2xl overflow-hidden border-2 border-[var(--primary-color)]/85 bg-[#0d1016]/90 backdrop-blur-md shadow-[0_0_32px_rgba(255,79,0,0.4)] p-1.5"
+      >
+        <button
+          aria-label="Cerrar Easter Egg"
+          class="absolute top-2 right-2 z-10 w-7 h-7 rounded-full bg-black/80 hover:bg-[var(--primary-color)] text-white border border-white/20 flex items-center justify-center text-xs transition cursor-pointer"
+          id="sunshineCloseBtn"
+          type="button"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <img
+          alt="Walking on Sunshine Easter Egg"
+          class="w-36 sm:w-48 h-auto rounded-xl block select-none"
+          id="sunshineGif"
+          src=""
+        />
+      </div>
+    </div>
+    <audio id="sunshineAudio" preload="none" src="assets/audio/walking_on_sunshine.mp3"></audio>
   </body>
 </html>
