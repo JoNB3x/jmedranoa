@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T18:55:57Z",
+  "generatedAt": "2026-12-18T19:01:21Z",
   "galleries": {
     "epol": [
       "assets/img/galerias/epol/copi2.jpeg",
@@ -13,7 +13,9 @@
       "assets/img/galerias/gametime/gametime-fort-myers-mega.jpg",
       "assets/img/galerias/gametime/IMG_20170206_130128229_HDR.jpg"
     ],
-    "megajuegos-barinas": [],
+    "megajuegos-barinas": [
+      "assets/img/galerias/megajuegos-barinas/image_a8712d1c.jpg"
+    ],
     "megajuegos-barquisimeto": [
       "assets/img/galerias/megajuegos-barquisimeto/image_22f86893.jpg"
     ],
