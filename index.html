@@ -518,9 +518,12 @@
         box-shadow: 0 0 14px rgba(255, 79, 0, 0.45), 0 4px 12px rgba(0, 0, 0, 0.8);
       }
 
-      /* Easter Egg #2: Dancing Jesus (deslizamiento lateral derecho) */
+      /* Easter Egg #2: Dancing Jesus (centrado abajo en móvil, lateral derecho en escritorio) */
       .sunshine-egg {
-        transform: translateX(130%);
+        left: 50%;
+        right: auto;
+        bottom: 1rem;
+        transform: translate(-50%, 130%);
         opacity: 0;
         pointer-events: none;
         transition:
@@ -528,9 +531,21 @@
           opacity 0.4s ease;
       }
       .sunshine-egg.active {
-        transform: translateX(0);
+        transform: translate(-50%, 0);
         opacity: 1;
         pointer-events: auto;
+      }
+
+      @media (min-width: 640px) {
+        .sunshine-egg {
+          left: auto;
+          right: 1.5rem;
+          bottom: 1.5rem;
+          transform: translateX(130%);
+        }
+        .sunshine-egg.active {
+          transform: translateX(0);
+        }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -4560,8 +4575,123 @@
           }
         }
 
+        let confettiRaf = null;
+        let confettiSecondBurstTimer = null;
+        let confettiCanvas = null;
+
+        function stopSunshineConfetti() {
+          clearTimeout(confettiSecondBurstTimer);
+          if (confettiRaf) {
+            cancelAnimationFrame(confettiRaf);
+            confettiRaf = null;
+          }
+          if (confettiCanvas && confettiCanvas.parentNode) {
+            confettiCanvas.parentNode.removeChild(confettiCanvas);
+          }
+          confettiCanvas = null;
+        }
+
+        function launchSunshineConfetti() {
+          if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          stopSunshineConfetti();
+
+          const canvas = document.createElement("canvas");
+          canvas.id = "sunshineConfettiCanvas";
+          canvas.setAttribute("aria-hidden", "true");
+          canvas.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55;";
+          document.body.appendChild(canvas);
+          confettiCanvas = canvas;
+
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return;
+
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          let W = window.innerWidth;
+          let H = window.innerHeight;
+          const resize = () => {
+            W = window.innerWidth;
+            H = window.innerHeight;
+            canvas.width = Math.round(W * dpr);
+            canvas.height = Math.round(H * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          };
+          resize();
+
+          const colors = ["#ff4f00", "#ffd166", "#ffffff", "#00e5ff", "#ff2a85", "#ffb347", "#72efdd"];
+          const particles = [];
+
+          function spawnBurst(count) {
+            const isMobile = W < 640;
+            const originX = isMobile ? W * 0.5 : W - 64;
+            const originY = isMobile ? H - 20 : H - 44;
+            for (let i = 0; i < count; i++) {
+              const angle = isMobile
+                ? -Math.PI / 2 + (Math.random() - 0.5) * 1.35
+                : -Math.PI * 0.68 + (Math.random() - 0.5) * 0.85;
+              const speed = (isMobile ? 9 : 11) + Math.random() * 10;
+              particles.push({
+                x: originX + (Math.random() - 0.5) * 28,
+                y: originY + (Math.random() - 0.5) * 18,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                w: 6 + Math.random() * 6,
+                h: 4 + Math.random() * 4,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                rot: Math.random() * Math.PI * 2,
+                vRot: (Math.random() - 0.5) * 0.28,
+                tilt: Math.random() * Math.PI * 2,
+                vTilt: 0.12 + Math.random() * 0.14,
+                life: 1,
+                decay: 0.008 + Math.random() * 0.007,
+              });
+            }
+          }
+
+          spawnBurst(85);
+          confettiSecondBurstTimer = setTimeout(() => {
+            if (eggWrap.classList.contains("active")) spawnBurst(45);
+          }, 900);
+
+          function tick() {
+            ctx.clearRect(0, 0, W, H);
+            for (let i = particles.length - 1; i >= 0; i--) {
+              const p = particles[i];
+              p.vx *= 0.985;
+              p.vy = p.vy * 0.985 + 0.32;
+              p.x += p.vx;
+              p.y += p.vy;
+              p.rot += p.vRot;
+              p.tilt += p.vTilt;
+              p.life -= p.decay;
+
+              if (p.life <= 0 || p.y > H + 30) {
+                particles.splice(i, 1);
+                continue;
+              }
+
+              ctx.save();
+              ctx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.4));
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.scale(1, Math.cos(p.tilt));
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+              ctx.restore();
+            }
+
+            if (particles.length > 0) {
+              confettiRaf = requestAnimationFrame(tick);
+            } else {
+              stopSunshineConfetti();
+            }
+          }
+
+          confettiRaf = requestAnimationFrame(tick);
+        }
+
         function closeSunshineEgg() {
           eggWrap.classList.remove("active");
+          stopSunshineConfetti();
           eggAudio.pause();
           eggAudio.currentTime = 0;
           duckBackground(false);
@@ -4574,6 +4704,7 @@
           }
           duckBackground(true);
           eggWrap.classList.add("active");
+          launchSunshineConfetti();
           eggAudio.currentTime = 0;
           eggAudio.volume = 0.78;
           const p = eggAudio.play();
@@ -4622,10 +4753,10 @@
       });
     </script>
 
-    <!-- EASTER EGG #2: PANEL LATERAL DERECHO (DANCING JESUS + WALKING ON SUNSHINE) -->
+    <!-- EASTER EGG #2: DANCING JESUS + WALKING ON SUNSHINE + CONFETI -->
     <div
       aria-live="polite"
-      class="sunshine-egg fixed right-3 bottom-4 sm:right-6 sm:bottom-6 z-50 flex flex-col items-end"
+      class="sunshine-egg fixed z-50 flex flex-col items-center sm:items-end"
       id="sunshineEgg"
     >
       <div
