@@ -1,0 +1,55 @@
+# Jhonnathan Medrano — Técnico Especialista en Electrónica, Hardware Arcade & Telemetría GPS
+
+> Portafolio profesional y currículum estructurado para buscadores y agentes de IA. Más de 15 años de experiencia internacional (Venezuela, Panamá y Chile) en mantenimiento de hardware arcade, microelectrónica, telemetría satelital GPS (Wialon) y soporte IT/CCTV.
+
+## Enlaces Principales
+- Portafolio Web: https://jonb3x.github.io/jmedranoa/
+- CV en PDF (Español, formato ATS): https://jonb3x.github.io/jmedranoa/assets/PDF/CV_Jhonnathan_Medrano.pdf
+- Resume / CV in PDF (English, ATS format): https://jonb3x.github.io/jmedranoa/assets/PDF/CV_Jhonnathan_Medrano_EN.pdf
+- LinkedIn: https://www.linkedin.com/in/jmedranoa
+- Correo de contacto: jmedranoa.86@gmail.com
+- Ubicación: Maracaibo, Zulia, Venezuela (disponibilidad nacional e internacional)
+
+## Perfil Profesional
+Técnico Especialista en Electrónica y Telecomunicaciones con más de 15 años de experiencia combinando diagnóstico electrónico a nivel de componentes, restauración de máquinas arcade y simuladores, liderazgo técnico en telemetría GPS sobre Wialon y soporte de infraestructura IT, redes y CCTV.
+
+## Experiencia Laboral
+
+### Especialista en Electrónica, Hardware Arcade & Soporte IT (Consultoría Independiente)
+- Periodo: Jul 2021 – Actualidad | Ubicación: Maracaibo, Venezuela (Nacional)
+- Mega Juegos C.A. (Barquisimeto, Maracay y Barinas): reparación de hardware arcade, simuladores de carrera y equipos redemption; integración de billeteros digitales y validadores; modificación LED de mesas Airhockey; restauración de gabinetes (Ultra Street Fighter IV ACE, Transformers Human Alliance) y verificación de tierras físicas, relés y seguridad eléctrica.
+- Diagnóstico electrónico a nivel de componentes, soldadura de tarjetas madre y recuperación de fuentes de poder conmutadas.
+- Instalación integral de sistemas CCTV, cableado estructurado y soporte técnico PC/Mac para clientes comerciales.
+
+### Supervisor de Área de Desarrollo Tecnológico y Soporte IT — Epol Spa
+- Periodo: May 2019 – Jun 2021 | Ubicación: Iquique, Tarapacá, Chile
+- Proyecto destacado — Copiloto Virtual (http://www.copilotovirtual.cl): líder técnico en el diseño, programación y despliegue de una solución integral de hardware y software enfocada en seguridad vial, integrando alertas por voz automatizadas mediante lógica de geocercas en la plataforma Wialon.
+- Administración y monitoreo de flotas y maquinaria pesada en Wialon, creación de geocercas inteligentes y optimización de rutas.
+- Configuración, instalación y mantenimiento preventivo/correctivo de hardware GPS, control de inventarios y soporte técnico nivel 1 y 2 a clientes internacionales.
+
+### Técnico de Soporte IT y Operaciones — Game Time Inc.
+- Periodo: Oct 2016 – Jul 2017 | Ubicación: Ciudad de Panamá, Panamá
+- Mantenimiento preventivo y correctivo de infraestructura tecnológica, plataformas de redes y cabinas arcade interconectadas.
+- Diagnóstico de hardware, mantenimiento de sistemas operativos y control riguroso de inventarios tecnológicos.
+- Atención especializada al cliente y apoyo en la gestión comercial de servicios tecnológicos.
+
+### Técnico Electrónico de Planta y Soporte Operativo — Super Videomanía C.A.
+- Periodo: Feb 2008 – 2016 | Ubicación: Maracaibo, Caracas y Valencia, Venezuela
+- Diagnóstico electrónico, soldadura y reparación de motherboards, placas JAMMA y fuentes de poder de pantallas y máquinas arcade.
+- Calibración de convergencia, geometría y color en monitores CRT/LCD, restauración de controles y actualización de software en simuladores (Super Bikes 2, Mario Kart, Cruis'n Blast).
+- Cableado estructurado interno, diseño gráfico aplicado, control de inventario de componentes electrónicos y soporte técnico en eventos.
+
+## Educación
+- Universidad Privada Dr. Rafael Belloso Chacín (URBE) — Ingeniería Electrónica y Telecomunicaciones (6 semestres cursados, Jul 2006 – Jun 2011, Maracaibo, Venezuela).
+- Unidad Educativa Andrés Bello — Bachiller en Ciencias (Jul 2001 – Jun 2005, Maracaibo, Venezuela).
+
+## Habilidades Técnicas
+- Hardware Arcade: Restauración de cabinas y simuladores, arneses JAMMA, validadores/billeteros digitales, calibración CRT/LCD.
+- Electrónica: Diagnóstico a nivel de componentes, soldadura de motherboards/PCB, fuentes conmutadas, tierras físicas y seguridad eléctrica.
+- Telemetría & GPS: Plataforma Wialon, geocercas inteligentes, alertas por voz (Copiloto Virtual), configuración e instalación de rastreadores GPS, gestión de flotas.
+- Soporte IT & Redes: Diagnóstico y mantenimiento PC/Mac, sistemas operativos, cableado estructurado, redes de sala, instalación de CCTV, control de inventarios.
+
+## Idiomas
+- Español: Nativo
+- Inglés: Avanzado (competencia profesional completa)
+- Portugués: Básico

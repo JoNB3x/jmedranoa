@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jonb3x.github.io/jmedranoa/sitemap.xml
