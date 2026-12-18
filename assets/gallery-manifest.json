@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T18:20:49Z",
+  "generatedAt": "2026-12-18T18:55:57Z",
   "galleries": {
     "epol": [
       "assets/img/galerias/epol/copi2.jpeg",
@@ -17,7 +17,9 @@
     "megajuegos-barquisimeto": [
       "assets/img/galerias/megajuegos-barquisimeto/image_22f86893.jpg"
     ],
-    "megajuegos-maracaibo": [],
+    "megajuegos-maracaibo": [
+      "assets/img/galerias/megajuegos-maracaibo/image_1b24b4de.jpg"
+    ],
     "megajuegos-maracay": [
       "assets/img/galerias/megajuegos-maracay/image_980b0aa0.jpg",
       "assets/img/galerias/megajuegos-maracay/MJMcy2.jpg",
