@@ -451,13 +451,13 @@
     <header
       class="fixed top-0 w-full bg-black/85 backdrop-blur-md z-40 fade-in border-b border-white/10"
     >
-      <div class="max-w-7xl mx-auto flex justify-between items-center gap-4 py-3 px-5 md:px-8">
+      <div class="max-w-7xl mx-auto flex justify-between items-center gap-2 sm:gap-4 py-2.5 sm:py-3 px-3 sm:px-5 md:px-8">
         <!-- Zona Izquierda: Foto de perfil + Marca -->
-        <div class="relative flex items-center flex-shrink-0">
-          <a class="flex items-center gap-3.5 flex-shrink-0 group" href="#">
+        <div class="relative flex items-center min-w-0 sm:flex-shrink-0">
+          <a class="flex items-center gap-2 sm:gap-3.5 min-w-0 group" href="#">
             <img
               alt="Jhonnathan Medrano"
-              class="w-14 h-14 md:w-16 md:h-16 rounded-full object-cover object-top border-2 border-[var(--primary-color)]/85 group-hover:border-[var(--primary-color)] shadow-[0_0_14px_rgba(255,79,0,0.32)] transition duration-200 flex-shrink-0 bg-[#151a22] cursor-pointer"
+              class="w-10 h-10 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full object-cover object-top border-2 border-[var(--primary-color)]/85 group-hover:border-[var(--primary-color)] shadow-[0_0_14px_rgba(255,79,0,0.32)] transition duration-200 flex-shrink-0 bg-[#151a22] cursor-pointer"
               id="headerAvatar"
               onerror="
                 if (!this.dataset.f1) {
@@ -471,13 +471,13 @@
               "
               src="assets/img/perfilyo.jpg"
             />
-            <div class="flex flex-col">
+            <div class="flex flex-col min-w-0">
               <span
-                class="text-base sm:text-xl md:text-2xl font-black tracking-wider text-[var(--primary-color)] leading-none"
+                class="text-[12px] sm:text-xl md:text-2xl font-black tracking-normal sm:tracking-wider text-[var(--primary-color)] leading-none truncate"
               >
                 JHONNATHAN MEDRANO
               </span>
-              <span class="text-[10px] sm:text-[11px] md:text-xs font-semibold tracking-widest uppercase text-gray-300 mt-1" data-i18n="brand.subtitle">
+              <span class="text-[8.5px] sm:text-[11px] md:text-xs font-semibold tracking-wide sm:tracking-widest uppercase text-gray-300 mt-0.5 sm:mt-1 truncate" data-i18n="brand.subtitle">
                 Electrónica · Arcade · GPS
               </span>
             </div>
@@ -504,11 +504,22 @@
         </nav>
 
         <!-- Zona Derecha: Accesos directos (Idioma, CV, WhatsApp, Audio) + Menú móvil -->
-        <div class="flex items-center gap-2 flex-shrink-0">
-          <!-- Selector de idioma ES / EN -->
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+          <!-- Botón rápido de idioma 1 toque (solo móvil < 640px) -->
+          <button
+            aria-label="Cambiar idioma (ES / EN)"
+            class="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[var(--primary-color)]/60 bg-[var(--primary-color)]/15 text-[var(--primary-color)] hover:bg-[var(--primary-color)] hover:text-white text-[11px] font-extrabold tracking-wider transition cursor-pointer"
+            id="mobileLangToggleBtn"
+            title="Switch language / Cambiar idioma"
+            type="button"
+          >
+            ES
+          </button>
+
+          <!-- Selector de idioma ES / EN (tablet y escritorio) -->
           <div
             aria-label="Selector de idioma"
-            class="inline-flex items-center h-10 p-1 rounded-lg border border-white/15 bg-white/5 text-xs font-bold"
+            class="hidden sm:inline-flex items-center h-10 p-1 rounded-lg border border-white/15 bg-white/5 text-xs font-bold"
             role="group"
           >
             <button
@@ -558,12 +569,12 @@
           <button
             aria-label="Activar o silenciar música de fondo"
             aria-pressed="false"
-            class="inline-flex items-center justify-center gap-2 min-w-[40px] h-10 px-2.5 rounded-lg border border-white/15 bg-white/5 text-gray-300 hover:border-[var(--primary-color)] hover:text-white transition cursor-pointer"
+            class="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-w-[36px] sm:min-w-[40px] h-9 sm:h-10 px-2 sm:px-2.5 rounded-lg border border-white/15 bg-white/5 text-gray-300 hover:border-[var(--primary-color)] hover:text-white transition cursor-pointer"
             id="audioToggleBtn"
             title="Activar música"
             type="button"
           >
-            <i class="fa-solid fa-volume-xmark text-base" id="audioToggleIcon"></i>
+            <i class="fa-solid fa-volume-xmark text-sm sm:text-base" id="audioToggleIcon"></i>
             <span aria-hidden="true" class="eq-bars hidden" id="audioEqBars">
               <span></span>
               <span></span>
@@ -576,11 +587,11 @@
             aria-controls="mobileMenu"
             aria-expanded="false"
             aria-label="Abrir menú de navegación"
-            class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-white/15 bg-white/5 text-gray-100 hover:border-[var(--primary-color)] hover:text-[var(--primary-color)] transition cursor-pointer"
+            class="lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-lg border border-white/15 bg-white/5 text-gray-100 hover:border-[var(--primary-color)] hover:text-[var(--primary-color)] transition cursor-pointer"
             id="mobileMenuBtn"
             type="button"
           >
-            <i class="fa-solid fa-bars text-lg" id="mobileMenuIcon"></i>
+            <i class="fa-solid fa-bars text-base sm:text-lg" id="mobileMenuIcon"></i>
           </button>
         </div>
       </div>
@@ -604,7 +615,32 @@
           <a class="mobile-nav-link px-4 py-3 rounded-lg text-gray-200 hover:bg-white/10 hover:text-white font-semibold transition" data-i18n="nav.portfolio" href="#portafolio">Portafolio</a>
           <a class="mobile-nav-link px-4 py-3 rounded-lg text-gray-200 hover:bg-white/10 hover:text-white font-semibold transition" data-i18n="nav.about" href="#arcade">Sobre Mí</a>
           <a class="mobile-nav-link px-4 py-3 rounded-lg text-gray-200 hover:bg-white/10 hover:text-white font-semibold transition" data-i18n="nav.contact" href="#contacto">Contacto</a>
-          <div class="pt-2 border-t border-white/10 flex flex-col gap-2 sm:hidden">
+          <div class="pt-2 border-t border-white/10 flex flex-col gap-2.5 sm:hidden">
+            <!-- Selector completo ES / EN dentro del menú móvil -->
+            <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10">
+              <span class="text-xs font-bold uppercase tracking-wider text-gray-300 flex items-center gap-2">
+                <i class="fa-solid fa-globe text-[var(--primary-color)]"></i>
+                Idioma / Language
+              </span>
+              <div class="inline-flex items-center p-0.5 rounded-lg border border-white/15 bg-black/50 text-xs font-bold" role="group">
+                <button
+                  aria-pressed="true"
+                  class="lang-btn px-2.5 py-1 rounded-md transition cursor-pointer bg-[var(--primary-color)] text-white"
+                  data-lang="es"
+                  type="button"
+                >
+                  ES
+                </button>
+                <button
+                  aria-pressed="false"
+                  class="lang-btn px-2.5 py-1 rounded-md transition cursor-pointer text-gray-300 hover:text-white"
+                  data-lang="en"
+                  type="button"
+                >
+                  EN
+                </button>
+              </div>
+            </div>
             <div class="flex gap-2">
               <a
                 class="flex-1 px-4 py-2.5 rounded-lg border border-white/15 bg-white/5 text-gray-100 font-bold text-center text-sm flex items-center justify-center gap-2"
@@ -3061,7 +3097,7 @@
           if (dict[key] !== undefined) el.innerHTML = dict[key];
         });
 
-        // Actualizar botones del selector ES / EN
+        // Actualizar botones del selector ES / EN (escritorio, menú móvil y botón 1-toque móvil)
         document.querySelectorAll(".lang-btn").forEach((btn) => {
           const active = btn.getAttribute("data-lang") === currentLang;
           btn.setAttribute("aria-pressed", String(active));
@@ -3069,6 +3105,11 @@
           btn.classList.toggle("text-white", active);
           btn.classList.toggle("text-gray-300", !active);
         });
+        const mobLangBtn = document.getElementById("mobileLangToggleBtn");
+        if (mobLangBtn) {
+          mobLangBtn.textContent = currentLang.toUpperCase();
+          mobLangBtn.title = currentLang === "en" ? "Cambiar a Español" : "Switch to English";
+        }
 
         // Actualizar automáticamente los enlaces de CV del Header y Menú Móvil según el idioma
         const cvHref = CV_FILES[currentLang];
@@ -3127,6 +3168,13 @@
           applyLanguage(btn.getAttribute("data-lang"));
         });
       });
+
+      const mobileLangToggleBtn = document.getElementById("mobileLangToggleBtn");
+      if (mobileLangToggleBtn) {
+        mobileLangToggleBtn.addEventListener("click", () => {
+          applyLanguage(currentLang === "es" ? "en" : "es");
+        });
+      }
 
       // Aplicar idioma inicial y luego actualizar fotos desde el manifest
       applyLanguage(currentLang);
