@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
     <title>Jhonnathan Medrano | Telemetría GPS (Wialon), Electrónica Industrial &amp; Hardware Arcade</title>
     <meta
       name="description"
@@ -120,11 +120,21 @@
 
       html {
         scroll-behavior: smooth;
+        overflow-x: clip;
       }
 
       body {
         font-family: "Montserrat", sans-serif;
         background-color: #070403;
+        overflow-x: clip;
+      }
+
+      button,
+      a,
+      #headerAvatar,
+      #aboutAvatar {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
       }
 
       /* =========================================================
@@ -522,7 +532,7 @@
       .sunshine-egg {
         left: 50%;
         right: auto;
-        bottom: 1rem;
+        bottom: max(1rem, env(safe-area-inset-bottom));
         transform: translate(-50%, 130%);
         opacity: 0;
         pointer-events: none;
@@ -1251,7 +1261,7 @@
 
     <!-- SOBRE MÍ (CONSERVA TU FOTO DE FONDO ORIGINAL) -->
     <section
-      class="min-h-[calc(100vh-84px)] flex items-center py-12 md:py-14 bg-fixed bg-cover bg-center relative z-10 scroll-mt-20"
+      class="min-h-[calc(100vh-84px)] flex items-center py-12 md:py-14 bg-scroll md:bg-fixed bg-cover bg-center relative z-10 scroll-mt-20"
       id="arcade"
       style="background-image: url('assets/img/IMG_2693.JPG')"
     >
@@ -1467,42 +1477,42 @@
       role="dialog"
     >
       <div
-        class="relative w-full max-w-5xl bg-[#12161c] border border-[var(--primary-color)]/60 rounded-2xl shadow-[0_0_40px_rgba(0,0,0,0.8)] flex flex-col max-h-[95vh] overflow-hidden"
+        class="relative w-full max-w-5xl bg-[#12161c] border border-[var(--primary-color)]/60 rounded-2xl shadow-[0_0_40px_rgba(0,0,0,0.8)] flex flex-col max-h-[95vh] max-h-[95dvh] overflow-hidden"
       >
         <!-- Encabezado del Modal -->
-        <div class="flex items-center justify-between px-5 md:px-6 py-4 border-b border-white/10 bg-[#161B22]/95">
-          <div class="flex items-center gap-3.5">
+        <div class="flex items-center justify-between gap-2.5 px-4 sm:px-5 md:px-6 py-3.5 sm:py-4 border-b border-white/10 bg-[#161B22]/95">
+          <div class="flex items-center gap-3 min-w-0">
             <div
-              class="w-10 h-10 rounded-xl bg-[var(--primary-color)]/15 border border-[var(--primary-color)]/60 flex items-center justify-center text-[var(--primary-color)] text-base"
+              class="hidden sm:flex w-10 h-10 rounded-xl bg-[var(--primary-color)]/15 border border-[var(--primary-color)]/60 items-center justify-center text-[var(--primary-color)] text-base flex-shrink-0"
             >
               <i class="fa-solid fa-camera"></i>
             </div>
-            <div>
-              <div class="flex flex-wrap items-center gap-2.5">
-                <h4 class="text-lg md:text-xl font-bold text-white leading-tight" id="modalProjectTitle">Proyecto</h4>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
+                <h4 class="text-base sm:text-lg md:text-xl font-bold text-white leading-tight truncate" id="modalProjectTitle">Proyecto</h4>
                 <span
-                  class="text-xs uppercase font-mono px-2.5 py-0.5 rounded-md bg-[var(--primary-color)] text-white font-bold"
+                  class="text-[10px] sm:text-xs uppercase font-mono px-2 sm:px-2.5 py-0.5 rounded-md bg-[var(--primary-color)] text-white font-bold flex-shrink-0"
                   id="modalProjectBadge"
                 >
                   Internacional
                 </span>
               </div>
-              <p class="text-xs md:text-sm text-gray-300 flex items-center gap-1.5 mt-0.5" id="modalProjectLocation">
-                <i class="fa-solid fa-location-dot text-[var(--primary-color)] text-xs"></i>
+              <p class="text-xs md:text-sm text-gray-300 flex items-center gap-1.5 mt-0.5 truncate" id="modalProjectLocation">
+                <i class="fa-solid fa-location-dot text-[var(--primary-color)] text-xs flex-shrink-0"></i>
                 Ubicación
               </p>
             </div>
           </div>
-          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
             <span
-              class="text-xs md:text-sm font-mono bg-black/70 border border-white/10 text-gray-200 px-3.5 py-1.5 rounded-full"
+              class="text-[11px] sm:text-xs md:text-sm font-mono bg-black/70 border border-white/10 text-gray-200 px-2.5 sm:px-3.5 py-1.5 rounded-full whitespace-nowrap"
               id="modalPhotoCounter"
             >
               Foto 1 de 5
             </span>
             <button
               aria-label="Cerrar modal"
-              class="w-10 h-10 rounded-xl bg-white/10 hover:bg-[var(--primary-color)] hover:text-white text-gray-200 transition flex items-center justify-center cursor-pointer"
+              class="w-10 h-10 rounded-xl bg-white/10 hover:bg-[var(--primary-color)] hover:text-white text-gray-200 transition flex items-center justify-center cursor-pointer flex-shrink-0"
               id="modalCloseBtn"
               type="button"
             >
@@ -1589,7 +1599,7 @@
       role="dialog"
     >
       <div
-        class="relative w-full max-w-2xl bg-[#0d1016] border border-[var(--primary-color)]/70 rounded-2xl shadow-[0_0_45px_rgba(255,79,0,0.28)] overflow-hidden flex flex-col"
+        class="relative w-full max-w-2xl max-h-[94vh] max-h-[94dvh] overflow-y-auto bg-[#0d1016] border border-[var(--primary-color)]/70 rounded-2xl shadow-[0_0_45px_rgba(255,79,0,0.28)] flex flex-col"
       >
         <!-- Barra superior HUD -->
         <div class="flex flex-wrap items-center justify-between gap-3 px-4 md:px-5 py-3.5 border-b border-white/10 bg-[#131820]">
@@ -1646,7 +1656,7 @@
         <!-- Pantalla CRT del juego -->
         <div class="relative bg-[#06080c] select-none">
           <canvas
-            class="w-full h-auto block"
+            class="w-full h-auto max-h-[55dvh] object-contain block mx-auto"
             height="420"
             id="invadersCanvas"
             width="600"
@@ -1715,7 +1725,7 @@
     </div>
 
     <!-- AUDIO DE FONDO -->
-    <audio id="bgAudio" loop preload="metadata">
+    <audio id="bgAudio" loop playsinline preload="metadata">
       <source src="assets/audio/the-past.mp3" type="audio/mpeg" />
     </audio>
 
@@ -4598,7 +4608,7 @@
           const canvas = document.createElement("canvas");
           canvas.id = "sunshineConfettiCanvas";
           canvas.setAttribute("aria-hidden", "true");
-          canvas.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:55;";
+          canvas.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45;";
           document.body.appendChild(canvas);
           confettiCanvas = canvas;
 
@@ -4634,8 +4644,8 @@
                 y: originY + (Math.random() - 0.5) * 18,
                 vx: Math.cos(angle) * speed,
                 vy: Math.sin(angle) * speed,
-                w: 6 + Math.random() * 6,
-                h: 4 + Math.random() * 4,
+                w: isMobile ? 6 + Math.random() * 6 : 10 + Math.random() * 9,
+                h: isMobile ? 4 + Math.random() * 4 : 6 + Math.random() * 6,
                 color: colors[Math.floor(Math.random() * colors.length)],
                 rot: Math.random() * Math.PI * 2,
                 vRot: (Math.random() - 0.5) * 0.28,
@@ -4778,6 +4788,6 @@
         />
       </div>
     </div>
-    <audio id="sunshineAudio" preload="none" src="assets/audio/walking_on_sunshine.mp3"></audio>
+    <audio id="sunshineAudio" playsinline preload="none" src="assets/audio/walking_on_sunshine.mp3"></audio>
   </body>
 </html>
