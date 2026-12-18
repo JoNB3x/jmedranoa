@@ -1,41 +1,31 @@
 {
-    "generatedAt":  "2026-12-18T17:50:29Z",
-    "galleries":  {
-                      "epol":  [
-                                   "assets/img/galerias/epol/copi.jpg",
-                                   "assets/img/galerias/epol/copi2.jpeg",
-                                   "assets/img/galerias/epol/copi3.jpg",
-                                   "assets/img/galerias/epol/copi4.jpeg",
-                                   "assets/img/galerias/epol/epol.jpg"
-                               ],
-                      "gametime":  [
-
-                                   ],
-                      "megajuegos-barinas":  [
-
-                                             ],
-                      "megajuegos-barquisimeto":  [
-
-                                                  ],
-                      "megajuegos-maracaibo":  [
-
-                                               ],
-                      "megajuegos-maracay":  [
-                                                 "assets/img/galerias/megajuegos-maracay/MJMcy.jpg",
-                                                 "assets/img/galerias/megajuegos-maracay/MJMcy2.jpg",
-                                                 "assets/img/galerias/megajuegos-maracay/MJMcy3.jpg",
-                                                 "assets/img/galerias/megajuegos-maracay/MJMcy4.jpg"
-                                             ],
-                      "svm-caracas":  [
-                                          "assets/img/galerias/svm-caracas/svm1.jpg"
-                                      ],
-                      "svm-maracaibo":  [
-                                            "assets/img/galerias/svm-maracaibo/svm2.jpg",
-                                            "assets/img/galerias/svm-maracaibo/svm3.jpeg",
-                                            "assets/img/galerias/svm-maracaibo/svm4.jpeg"
-                                        ],
-                      "svm-valencia":  [
-
-                                       ]
-                  }
+  "generatedAt": "2026-12-18T17:53:03Z",
+  "galleries": {
+    "epol": [
+      "assets/img/galerias/epol/copi2.jpeg",
+      "assets/img/galerias/epol/copi3.jpg",
+      "assets/img/galerias/epol/copi4.jpeg",
+      "assets/img/galerias/epol/copi.jpg",
+      "assets/img/galerias/epol/epol.jpg"
+    ],
+    "gametime": [],
+    "megajuegos-barinas": [],
+    "megajuegos-barquisimeto": [],
+    "megajuegos-maracaibo": [],
+    "megajuegos-maracay": [
+      "assets/img/galerias/megajuegos-maracay/MJMcy2.jpg",
+      "assets/img/galerias/megajuegos-maracay/MJMcy3.jpg",
+      "assets/img/galerias/megajuegos-maracay/MJMcy4.jpg",
+      "assets/img/galerias/megajuegos-maracay/MJMcy.jpg"
+    ],
+    "svm-caracas": [
+      "assets/img/galerias/svm-caracas/svm1.jpg"
+    ],
+    "svm-maracaibo": [
+      "assets/img/galerias/svm-maracaibo/svm2.jpg",
+      "assets/img/galerias/svm-maracaibo/svm3.jpeg",
+      "assets/img/galerias/svm-maracaibo/svm4.jpeg"
+    ],
+    "svm-valencia": []
+  }
 }
