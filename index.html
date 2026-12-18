@@ -3748,18 +3748,26 @@
           } catch (_) {}
         }
 
-        // Baja suavemente la música de fondo (ducking) mientras el minijuego está abierto
+        // Pausa limpiamente la música de fondo mientras el minijuego está abierto (PC y móvil)
         const bgAudioEl = document.getElementById("bgAudio");
-        let savedBgVolume = null;
+        const MARCH_NOTES = [110, 98, 87.3, 73.4];
+        let marchNoteIdx = 0;
+
+        function playInvaderMarch(stepInterval) {
+          const freq = MARCH_NOTES[marchNoteIdx];
+          marchNoteIdx = (marchNoteIdx + 1) % MARCH_NOTES.length;
+          const dur = Math.min(0.085, Math.max(0.045, stepInterval * 0.65));
+          playTone(freq, dur, "sawtooth", freq * 0.88, 0.052);
+        }
+
         function duckBgMusic(duck) {
-          if (!bgAudioEl || bgAudioEl.paused) return;
-          if (duck) {
-            savedBgVolume = bgAudioEl.volume;
-            bgAudioEl.volume = Math.min(bgAudioEl.volume, 0.1);
-          } else if (savedBgVolume !== null) {
-            bgAudioEl.volume = savedBgVolume;
-            savedBgVolume = null;
+          if (window.__bgAudioCtrl) {
+            if (duck) window.__bgAudioCtrl.suspend();
+            else window.__bgAudioCtrl.resume();
+            return;
           }
+          if (!bgAudioEl) return;
+          if (duck) bgAudioEl.pause();
         }
 
         sfxBtn.addEventListener("click", () => {
@@ -3854,6 +3862,7 @@
 
         function createWave() {
           invaders = [];
+          marchNoteIdx = 0;
           const cols = 9;
           const rows = 5;
           const px = 2.6;
@@ -4018,6 +4027,7 @@
           if (invStepTimer >= stepInterval) {
             invStepTimer = 0;
             invFrame = 1 - invFrame;
+            playInvaderMarch(stepInterval);
             let hitEdge = false;
             const stepX = 11 * invDir;
             for (const inv of alive) {
