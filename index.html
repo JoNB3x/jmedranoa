@@ -132,7 +132,8 @@
       button,
       a,
       #headerAvatar,
-      #aboutAvatar {
+      #aboutAvatar,
+      #oiaTriggerBtn {
         touch-action: manipulation;
         -webkit-tap-highlight-color: transparent;
       }
@@ -561,6 +562,133 @@
       @media (prefers-reduced-motion: reduce) {
         .sunshine-egg {
           transition: none;
+        }
+      }
+
+      /* Easter Egg #3: OIIA Cat Rave Stage (5-click meow + Video MP4) */
+      .oia-cat-btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #d1d5db;
+        background: transparent;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        transition: color 0.2s ease, transform 0.2s ease, filter 0.2s ease;
+      }
+      .oia-cat-btn:hover {
+        color: var(--primary-color);
+        transform: scale(1.16) rotate(-6deg);
+        filter: drop-shadow(0 0 8px rgba(255, 79, 0, 0.75));
+      }
+      @keyframes oiaCatBoop {
+        0% {
+          transform: scale(1) rotate(0deg);
+        }
+        35% {
+          transform: scale(1.38) rotate(-14deg);
+        }
+        70% {
+          transform: scale(0.92) rotate(10deg);
+        }
+        100% {
+          transform: scale(1) rotate(0deg);
+        }
+      }
+      .oia-cat-btn.boop {
+        color: var(--primary-color);
+        filter: drop-shadow(0 0 12px rgba(255, 79, 0, 0.9));
+        animation: oiaCatBoop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .oia-cat-hint {
+        position: absolute;
+        bottom: calc(100% + 10px);
+        left: 50%;
+        transform: translateX(-50%) translateY(6px);
+        background: #0d1016;
+        color: #fff;
+        border: 1.5px solid var(--primary-color);
+        border-radius: 9999px;
+        padding: 4px 10px;
+        font-family: "Press Start 2P", monospace;
+        font-size: 9px;
+        line-height: 1.2;
+        white-space: nowrap;
+        pointer-events: none;
+        opacity: 0;
+        box-shadow: 0 0 16px rgba(255, 79, 0, 0.45);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        z-index: 30;
+      }
+      .oia-cat-hint.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      .oia-stage {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: #000000;
+        overflow: hidden;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 2s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .oia-stage.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .oia-video-wrap {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transform: scale(0.96);
+        transition:
+          opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .oia-stage.playing .oia-video-wrap {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .oia-video {
+        width: 100vw;
+        height: 100dvh;
+        object-fit: cover;
+        object-position: center;
+        background: #000000;
+        display: block;
+      }
+      .oia-fx-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        mix-blend-mode: screen;
+        z-index: 2;
+      }
+      .oia-hud-top {
+        top: max(1rem, env(safe-area-inset-top));
+        right: max(1rem, env(safe-area-inset-right));
+      }
+      .oia-hud-bottom {
+        bottom: max(1rem, env(safe-area-inset-bottom));
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .oia-stage,
+        .oia-video-wrap {
+          transition: none;
+        }
+        .oia-cat-btn.boop {
+          animation: none;
         }
       }
 
@@ -1433,6 +1561,16 @@
         <div class="text-[var(--primary-color)] font-extrabold text-lg tracking-wider">JHONNATHAN MEDRANO</div>
         <div class="text-gray-300" data-i18n="footer.copy">© 2026 Jhonnathan Medrano — Servicios Técnicos &amp; Arcade</div>
         <div class="flex items-center gap-4 text-gray-300 text-2xl">
+          <button
+            aria-label="OIIA Cat Easter Egg"
+            class="oia-cat-btn"
+            id="oiaTriggerBtn"
+            title="???"
+            type="button"
+          >
+            <i class="fa-solid fa-cat"></i>
+            <span aria-live="polite" class="oia-cat-hint" id="oiaCatHint"></span>
+          </button>
           <a
             aria-label="LinkedIn"
             class="hover:text-[var(--primary-color)] transition"
@@ -4789,5 +4927,414 @@
       </div>
     </div>
     <audio id="sunshineAudio" playsinline preload="none" src="assets/audio/walking_on_sunshine.mp3"></audio>
+
+    <!-- EASTER EGG #3: OIIA OIIA SPINNING CAT — 5-CLICK MEOW + VIDEO STAGE -->
+    <div
+      aria-hidden="true"
+      aria-label="OIIA Cat Rave Stage"
+      aria-modal="true"
+      class="oia-stage"
+      id="oiaStage"
+      role="dialog"
+    >
+      <div class="oia-video-wrap" id="oiaVideoWrap">
+        <video
+          class="oia-video"
+          id="oiaVideo"
+          playsinline
+          preload="none"
+          src="assets/video/oiacatweb.mp4"
+        ></video>
+      </div>
+      <canvas class="oia-fx-canvas" id="oiaFxCanvas"></canvas>
+
+      <!-- HUD superior: Cerrar -->
+      <div class="oia-hud-top fixed z-20 flex items-center gap-2">
+        <span
+          class="hidden sm:inline-block px-2.5 py-1 rounded-full bg-black/65 border border-white/15 text-[10px] font-bold tracking-widest text-gray-300 uppercase backdrop-blur-md"
+          id="oiaEscHint"
+        >
+          ESC
+        </span>
+        <button
+          aria-label="Cerrar OIIA Rave"
+          class="w-10 h-10 rounded-full bg-black/75 hover:bg-[var(--primary-color)] text-white border border-white/25 flex items-center justify-center text-base transition cursor-pointer backdrop-blur-md shadow-[0_0_20px_rgba(0,0,0,0.6)]"
+          id="oiaCloseBtn"
+          type="button"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- HUD inferior: Barra de progreso sutil -->
+      <div class="oia-hud-bottom fixed left-1/2 -translate-x-1/2 z-20 w-[min(90vw,420px)] pointer-events-none">
+        <div class="flex items-center justify-between mb-1.5 px-1">
+          <span
+            class="text-[10px] sm:text-xs font-extrabold tracking-widest uppercase text-white/85 drop-shadow"
+            id="oiaPhaseBadge"
+            style="font-family: 'Press Start 2P', monospace"
+          >
+            O-I-I-A-I
+          </span>
+          <span class="text-[11px] font-bold tabular-nums text-white/70" id="oiaTimeLabel">0:00 / 1:02</span>
+        </div>
+        <div class="h-1.5 w-full rounded-full bg-white/15 overflow-hidden backdrop-blur-sm border border-white/10">
+          <div
+            class="h-full w-0 rounded-full"
+            id="oiaProgressBar"
+            style="background: linear-gradient(90deg, #ff4f00, #ff00aa, #00f5ff)"
+          ></div>
+        </div>
+      </div>
+    </div>
+    <audio id="oiaMeowAudio" playsinline preload="none" src="assets/audio/meow.mp3"></audio>
+
+    <!-- SCRIPT 6: EASTER EGG #3 — 5-CLICK MEOW + OIIA VIDEO STAGE + AMBIENT FX (0:00-0:26.5) -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const triggerBtn = document.getElementById("oiaTriggerBtn");
+        const catHint = document.getElementById("oiaCatHint");
+        const stage = document.getElementById("oiaStage");
+        const video = document.getElementById("oiaVideo");
+        const canvas = document.getElementById("oiaFxCanvas");
+        const closeBtn = document.getElementById("oiaCloseBtn");
+        const phaseBadge = document.getElementById("oiaPhaseBadge");
+        const timeLabel = document.getElementById("oiaTimeLabel");
+        const progressBar = document.getElementById("oiaProgressBar");
+        const meowAudio = document.getElementById("oiaMeowAudio");
+
+        if (!triggerBtn || !stage || !video || !canvas) return;
+
+        const ctx = canvas.getContext("2d");
+        const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const FX_COLORS = ["#ff4f00", "#00f5ff", "#ff00aa", "#a855f7", "#ffe600"];
+        const REQUIRED_CLICKS = 5;
+
+        let clickCount = 0;
+        let clickResetTimer = null;
+        let hintHideTimer = null;
+        let videoStartTimer = null;
+        let isActive = false;
+        let rafId = null;
+        let prevOverflow = "";
+        let lastFrameTime = 0;
+        let lastRingBeat = -1;
+        let stars = [];
+        let rings = [];
+
+        function formatSec(sec) {
+          const s = Math.max(0, Math.floor(sec));
+          const m = Math.floor(s / 60);
+          const r = s % 60;
+          return `${m}:${r < 10 ? "0" : ""}${r}`;
+        }
+
+        function playMeow() {
+          if (!meowAudio) return;
+          try {
+            // Permite superponer/repetir maullidos rápidos sin cortarse feo
+            const snd = meowAudio.cloneNode(true);
+            snd.volume = 0.82;
+            const p = snd.play();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+          } catch (_) {
+            meowAudio.currentTime = 0;
+            meowAudio.volume = 0.82;
+            const p = meowAudio.play();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+          }
+        }
+
+        function showCatHint(text) {
+          if (!catHint) return;
+          catHint.textContent = text;
+          catHint.classList.add("show");
+          clearTimeout(hintHideTimer);
+          hintHideTimer = setTimeout(() => {
+            catHint.classList.remove("show");
+          }, 1800);
+        }
+
+        function hideCatHint() {
+          if (!catHint) return;
+          clearTimeout(hintHideTimer);
+          catHint.classList.remove("show");
+        }
+
+        function resizeCanvas() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.floor(window.innerWidth * dpr);
+          canvas.height = Math.floor(window.innerHeight * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function initFx() {
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          stars = Array.from({ length: w < 640 ? 48 : 85 }, () => ({
+            x: (Math.random() - 0.5) * w,
+            y: (Math.random() - 0.5) * h,
+            z: Math.random() * 900 + 80,
+            color: FX_COLORS[Math.floor(Math.random() * FX_COLORS.length)],
+          }));
+          rings = [];
+        }
+
+        function drawFx(now) {
+          if (!isActive) return;
+
+          const dt = Math.min(0.05, lastFrameTime ? (now - lastFrameTime) / 1000 : 0.016);
+          lastFrameTime = now;
+
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          const cx = w * 0.5;
+          const cy = h * 0.5;
+          const t = video.currentTime || 0;
+          const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 62.3;
+
+          if (progressBar) progressBar.style.width = `${Math.min(100, (t / dur) * 100)}%`;
+          if (timeLabel) timeLabel.textContent = `${formatSec(t)} / ${formatSec(dur)}`;
+
+          if (phaseBadge) {
+            if (t < 3.0) phaseBadge.textContent = "🐱 ...";
+            else if (t < 15.0) phaseBadge.textContent = "🐱 O-I-I-A-I";
+            else if (t < 26.5) phaseBadge.textContent = "⚡ BUILD-UP";
+            else phaseBadge.textContent = "🌌 OIIA RAVE!";
+          }
+
+          ctx.clearRect(0, 0, w, h);
+
+          // Efectos de fondo activos de 00:00 a 00:26.5 (con desvanecimiento suave entre 26.5 y 27.1)
+          const fxFade = t <= 26.5 ? 1 : t < 27.1 ? Math.max(0, 1 - (t - 26.5) / 0.6) : 0;
+
+          if (fxFade > 0.01 && !prefersReduced) {
+            ctx.save();
+            ctx.globalAlpha = fxFade;
+
+            const isBuildup = t >= 15.0;
+            const buildP = isBuildup ? Math.min(1, (t - 15.0) / 11.5) : 0;
+
+            // Aura radial sutil alrededor del gato (sin taparlo gracias a mix-blend-mode: screen)
+            const auraR = Math.min(w, h) * (0.42 + buildP * 0.25);
+            const g = ctx.createRadialGradient(cx, cy, auraR * 0.22, cx, cy, auraR);
+            g.addColorStop(0, "rgba(0, 0, 0, 0)");
+            g.addColorStop(0.55, isBuildup ? `rgba(255, 0, 170, ${0.14 + buildP * 0.14})` : "rgba(255, 79, 0, 0.14)");
+            g.addColorStop(1, "rgba(0, 0, 0, 0)");
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, w, h);
+
+            // Estrellas / partículas warp acelerando hacia el segundo 26.5
+            const starSpeed = isBuildup ? 220 + buildP * 760 : t >= 3.0 ? 150 : 65;
+            for (let i = 0; i < stars.length; i++) {
+              const st = stars[i];
+              st.z -= starSpeed * dt;
+              if (st.z <= 12) {
+                st.x = (Math.random() - 0.5) * w;
+                st.y = (Math.random() - 0.5) * h;
+                st.z = 900;
+              }
+              const k = 320 / st.z;
+              const sx = cx + st.x * k;
+              const sy = cy + st.y * k;
+              // Deja libre el centro inmediato donde está el gato
+              const distCenter = Math.hypot(sx - cx, sy - cy);
+              if (distCenter < Math.min(w, h) * 0.14) continue;
+              if (sx < -20 || sx > w + 20 || sy < -20 || sy > h + 20) continue;
+
+              const size = Math.max(1.1, (1 - st.z / 900) * (isBuildup ? 4.0 : 2.6));
+              ctx.fillStyle = isBuildup ? st.color : "#ff7a33";
+              ctx.globalAlpha = fxFade * Math.min(0.85, (1 - st.z / 900) * 0.9);
+              ctx.beginPath();
+              ctx.arc(sx, sy, size, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            // Ondas expansivas suaves al ritmo durante 03:00-26:50
+            if (t >= 3.0) {
+              const beatDur = isBuildup ? Math.max(0.22, 0.46 - buildP * 0.24) : 0.48;
+              const beatIdx = Math.floor(t / beatDur);
+              if (beatIdx !== lastRingBeat) {
+                lastRingBeat = beatIdx;
+                rings.push({
+                  r: Math.min(w, h) * 0.18,
+                  maxR: Math.max(w, h) * (0.55 + buildP * 0.25),
+                  speed: 360 + buildP * 420,
+                  color: FX_COLORS[beatIdx % FX_COLORS.length],
+                });
+              }
+            }
+
+            for (let i = rings.length - 1; i >= 0; i--) {
+              const rg = rings[i];
+              rg.r += rg.speed * dt;
+              const alpha = Math.max(0, 1 - rg.r / rg.maxR);
+              if (alpha <= 0.02) {
+                rings.splice(i, 1);
+                continue;
+              }
+              ctx.strokeStyle = rg.color;
+              ctx.globalAlpha = fxFade * alpha * (isBuildup ? 0.5 : 0.3);
+              ctx.lineWidth = isBuildup ? 2.5 : 1.8;
+              ctx.beginPath();
+              ctx.arc(cx, cy, rg.r, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+
+            // Rayos láser suaves desde las esquinas durante el build-up (15s-26.5s)
+            if (isBuildup) {
+              const beamCount = 4;
+              for (let b = 0; b < beamCount; b++) {
+                const fromLeft = b % 2 === 0;
+                const ox = fromLeft ? 0 : w;
+                const oy = b < 2 ? 0 : h;
+                const sweep = Math.sin(t * (2.2 + buildP * 2.5) + b * 1.6) * 0.55;
+                const baseAng = fromLeft ? (oy === 0 ? 0.52 : -0.52) : oy === 0 ? Math.PI - 0.52 : Math.PI + 0.52;
+                const ang = baseAng + sweep;
+                const len = Math.hypot(w, h) * 1.1;
+                ctx.fillStyle = FX_COLORS[b % FX_COLORS.length];
+                ctx.globalAlpha = fxFade * (0.06 + buildP * 0.14);
+                ctx.beginPath();
+                ctx.moveTo(ox, oy);
+                ctx.lineTo(ox + Math.cos(ang - 0.03) * len, oy + Math.sin(ang - 0.03) * len);
+                ctx.lineTo(ox + Math.cos(ang + 0.03) * len, oy + Math.sin(ang + 0.03) * len);
+                ctx.closePath();
+                ctx.fill();
+              }
+            }
+
+            ctx.restore();
+          }
+
+          rafId = requestAnimationFrame(drawFx);
+        }
+
+        function closeOiaStage() {
+          if (!isActive) return;
+          isActive = false;
+          clearTimeout(videoStartTimer);
+          videoStartTimer = null;
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          stage.classList.remove("playing");
+          stage.classList.remove("active");
+          stage.setAttribute("aria-hidden", "true");
+          video.pause();
+          video.currentTime = 0;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          document.body.style.overflow = prevOverflow;
+          if (window.__bgAudioCtrl) window.__bgAudioCtrl.resume();
+        }
+
+        function openOiaStage() {
+          if (isActive) return;
+
+          // Si Dancing Jesus está abierto, cerrarlo primero para no mezclar audios
+          const sunshineWrap = document.getElementById("sunshineEgg");
+          const sunshineClose = document.getElementById("sunshineCloseBtn");
+          if (sunshineWrap && sunshineWrap.classList.contains("active") && sunshineClose) {
+            sunshineClose.click();
+          }
+
+          hideCatHint();
+          resizeCanvas();
+          initFx();
+          lastFrameTime = 0;
+          lastRingBeat = -1;
+          if (progressBar) progressBar.style.width = "0%";
+          if (timeLabel) timeLabel.textContent = "0:00 / 1:02";
+          if (phaseBadge) phaseBadge.textContent = "🐱 ...";
+
+          prevOverflow = document.body.style.overflow;
+          document.body.style.overflow = "hidden";
+          if (window.__bgAudioCtrl) window.__bgAudioCtrl.suspend();
+
+          isActive = true;
+          stage.classList.remove("playing");
+          stage.classList.add("active");
+          stage.setAttribute("aria-hidden", "false");
+
+          // Desbloqueo silencioso en iOS/Android dentro del gesto del 5to clic
+          video.muted = true;
+          video.currentTime = 0;
+          const unlockP = video.play();
+          if (unlockP && typeof unlockP.then === "function") {
+            unlockP
+              .then(() => {
+                video.pause();
+                video.currentTime = 0;
+              })
+              .catch(() => {});
+          }
+
+          // Fundido a negro de 2s y recién ahí entra el video + efectos
+          clearTimeout(videoStartTimer);
+          const blackoutMs = prefersReduced ? 150 : 2000;
+          videoStartTimer = setTimeout(() => {
+            if (!isActive) return;
+            stage.classList.add("playing");
+            video.muted = false;
+            video.currentTime = 0;
+            video.volume = 0.9;
+            const p = video.play();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+            rafId = requestAnimationFrame(drawFx);
+          }, blackoutMs);
+        }
+
+        triggerBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (isActive) return;
+
+          playMeow();
+
+          // Pequeño rebote del ícono en cada clic
+          triggerBtn.classList.remove("boop");
+          void triggerBtn.offsetWidth;
+          triggerBtn.classList.add("boop");
+
+          clickCount += 1;
+          clearTimeout(clickResetTimer);
+          clickResetTimer = setTimeout(() => {
+            clickCount = 0;
+            hideCatHint();
+          }, 4000);
+
+          const isEn = document.documentElement.lang === "en";
+          const remaining = REQUIRED_CLICKS - clickCount;
+
+          if (remaining > 1) {
+            showCatHint(`Meow! (${remaining})`);
+          } else if (remaining === 1) {
+            showCatHint(isEn ? "1 more! 🐱" : "¡1 más! 🐱");
+          } else {
+            clickCount = 0;
+            clearTimeout(clickResetTimer);
+            openOiaStage();
+          }
+        });
+
+        if (closeBtn) {
+          closeBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            closeOiaStage();
+          });
+        }
+
+        video.addEventListener("ended", closeOiaStage);
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && isActive) {
+            closeOiaStage();
+          }
+        });
+
+        window.addEventListener("resize", () => {
+          if (isActive) resizeCanvas();
+        });
+      });
+    </script>
   </body>
 </html>
