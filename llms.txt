@@ -4,7 +4,7 @@
 
 ## Enlaces Principales
 - Portafolio Arcade & Sistemas: https://jonb3x.github.io/jmedranoa/
-- Portal Ejecutivo de Ingeniería B2B (Telemetría GPS / Wialon, Oil & Gas, Flotas): https://jonb3x.github.io/jmedranoa-ing/
+- Portal Ejecutivo de Ingeniería B2B (Telemetría GPS / Wialon, Oil & Gas, Flotas): https://jmedranoa.github.io/
 - CV en PDF (Español, formato ATS): https://jonb3x.github.io/jmedranoa/assets/PDF/CV_Jhonnathan_Medrano.pdf
 - Resume / CV in PDF (English, ATS format): https://jonb3x.github.io/jmedranoa/assets/PDF/CV_Jhonnathan_Medrano_EN.pdf
 - LinkedIn: https://www.linkedin.com/in/jmedranoa
