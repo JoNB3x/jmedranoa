@@ -1,44 +1,36 @@
 {
-  "generatedAt": "2026-12-18T19:01:21Z",
-  "galleries": {
-    "epol": [
-      "assets/img/galerias/epol/copi2.jpeg",
-      "assets/img/galerias/epol/copi3.jpg",
-      "assets/img/galerias/epol/copi4.jpeg",
-      "assets/img/galerias/epol/copi.jpg",
-      "assets/img/galerias/epol/epol.jpg",
-      "assets/img/galerias/epol/IMG_20200926_105751.jpg"
-    ],
-    "gametime": [
-      "assets/img/galerias/gametime/gametime-fort-myers-mega.jpg",
-      "assets/img/galerias/gametime/IMG_20170206_130128229_HDR.jpg"
-    ],
-    "megajuegos-barinas": [
-      "assets/img/galerias/megajuegos-barinas/image_a8712d1c.jpg"
-    ],
-    "megajuegos-barquisimeto": [
-      "assets/img/galerias/megajuegos-barquisimeto/image_22f86893.jpg"
-    ],
-    "megajuegos-maracaibo": [
-      "assets/img/galerias/megajuegos-maracaibo/image_1b24b4de.jpg"
-    ],
-    "megajuegos-maracay": [
-      "assets/img/galerias/megajuegos-maracay/image_980b0aa0.jpg",
-      "assets/img/galerias/megajuegos-maracay/MJMcy2.jpg",
-      "assets/img/galerias/megajuegos-maracay/MJMcy3.jpg",
-      "assets/img/galerias/megajuegos-maracay/MJMcy4.jpg",
-      "assets/img/galerias/megajuegos-maracay/MJMcy.jpg"
-    ],
-    "svm-caracas": [
-      "assets/img/galerias/svm-caracas/svm1.jpg"
-    ],
-    "svm-maracaibo": [
-      "assets/img/galerias/svm-maracaibo/svm2.jpg",
-      "assets/img/galerias/svm-maracaibo/svm3.jpeg",
-      "assets/img/galerias/svm-maracaibo/svm4.jpeg"
-    ],
-    "svm-valencia": [
-      "assets/img/galerias/svm-valencia/image_d9994df5.jpg"
-    ]
-  }
+    "generatedAt":  "2026-12-21T04:52:43Z",
+    "galleries":  {
+                      "gametime":  [
+                                       "assets/img/galerias/gametime/gametime-fort-myers-mega.jpg",
+                                       "assets/img/galerias/gametime/IMG_20170206_130128229_HDR.jpg"
+                                   ],
+                      "megajuegos-barinas":  [
+                                                 "assets/img/galerias/megajuegos-barinas/image_a8712d1c.jpg"
+                                             ],
+                      "megajuegos-barquisimeto":  [
+                                                      "assets/img/galerias/megajuegos-barquisimeto/image_22f86893.jpg"
+                                                  ],
+                      "megajuegos-maracaibo":  [
+                                                   "assets/img/galerias/megajuegos-maracaibo/image_1b24b4de.jpg"
+                                               ],
+                      "megajuegos-maracay":  [
+                                                 "assets/img/galerias/megajuegos-maracay/image_980b0aa0.jpg",
+                                                 "assets/img/galerias/megajuegos-maracay/MJMcy.jpg",
+                                                 "assets/img/galerias/megajuegos-maracay/MJMcy2.jpg",
+                                                 "assets/img/galerias/megajuegos-maracay/MJMcy3.jpg",
+                                                 "assets/img/galerias/megajuegos-maracay/MJMcy4.jpg"
+                                             ],
+                      "svm-caracas":  [
+                                          "assets/img/galerias/svm-caracas/svm1.jpg"
+                                      ],
+                      "svm-maracaibo":  [
+                                            "assets/img/galerias/svm-maracaibo/svm2.jpg",
+                                            "assets/img/galerias/svm-maracaibo/svm3.jpeg",
+                                            "assets/img/galerias/svm-maracaibo/svm4.jpeg"
+                                        ],
+                      "svm-valencia":  [
+                                           "assets/img/galerias/svm-valencia/image_d9994df5.jpg"
+                                       ]
+                  }
 }

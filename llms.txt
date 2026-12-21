@@ -1,9 +1,10 @@
-# Jhonnathan Medrano — Especialista en Telemetría GPS (Wialon), Electrónica Industrial & Hardware Arcade
+# Jhonnathan Medrano — Hardware Arcade, Electrónica & Soporte IT
 
-> Portafolio profesional y currículum estructurado para buscadores y agentes de IA. Más de 15 años de experiencia internacional (Venezuela, Panamá y Chile) en telemetría satelital GPS (Wialon), gestión de flotas pesadas y seguridad vial para contratistas petroleras (Oil & Gas) y minería, electrónica a nivel de componentes, soporte IT/CCTV y hardware arcade.
+> Portafolio especializado en mantenimiento y restauración de hardware arcade, simuladores, diagnóstico electrónico a nivel de componentes, validadores/billeteros digitales, iluminación LED, calibración CRT/LCD, soporte IT/CCTV, desarrollo de software personalizado (KDS) y consultoría práctica de IA. Más de 15 años de experiencia en Venezuela y Panamá.
 
 ## Enlaces Principales
-- Portafolio Web: https://jonb3x.github.io/jmedranoa/
+- Portafolio Arcade & Sistemas: https://jonb3x.github.io/jmedranoa/
+- Portal Ejecutivo de Ingeniería B2B (Telemetría GPS / Wialon, Oil & Gas, Flotas): https://jonb3x.github.io/jmedranoa-ing/
 - CV en PDF (Español, formato ATS): https://jonb3x.github.io/jmedranoa/assets/PDF/CV_Jhonnathan_Medrano.pdf
 - Resume / CV in PDF (English, ATS format): https://jonb3x.github.io/jmedranoa/assets/PDF/CV_Jhonnathan_Medrano_EN.pdf
 - LinkedIn: https://www.linkedin.com/in/jmedranoa
@@ -11,21 +12,15 @@
 - Ubicación: Maracaibo, Zulia, Venezuela (disponibilidad nacional e internacional)
 
 ## Perfil Profesional
-Técnico Especialista en Electrónica y Telecomunicaciones con más de 15 años de experiencia combinando telemetría satelital GPS sobre plataforma Wialon para flotas pesadas, minería y contratistas petroleras (Oil & Gas), diagnóstico electrónico industrial a nivel de componentes (placas PCB, motherboards, fuentes conmutadas), infraestructura IT/redes/CCTV y mantenimiento de hardware arcade y simuladores. Base en Maracaibo, Zulia, Venezuela con disponibilidad nacional e internacional.
+Técnico Especialista en Electrónica y Telecomunicaciones con más de 15 años de experiencia internacional (Venezuela y Panamá) en restauración de cabinas arcade y simuladores, diagnóstico electrónico a nivel de componentes (placas PCB, motherboards, fuentes conmutadas), validadores/billeteros digitales, iluminación LED, calibración CRT/LCD, infraestructura IT/redes/CCTV, desarrollo de software a medida (KDS) y consultoría IA.
 
-## Experiencia Laboral
+## Experiencia Laboral (Salas, Arcade, Electrónica & IT)
 
 ### Especialista en Electrónica, Hardware Arcade & Soporte IT (Consultoría Independiente)
 - Periodo: Jul 2021 – Actualidad | Ubicación: Maracaibo, Venezuela (Nacional)
-- Mega Juegos C.A. (Barquisimeto, Maracay y Barinas): reparación de hardware arcade, simuladores de carrera y equipos redemption; integración de billeteros digitales y validadores; modificación LED de mesas Airhockey; restauración de gabinetes (Ultra Street Fighter IV ACE, Transformers Human Alliance) y verificación de tierras físicas, relés y seguridad eléctrica.
+- Mega Juegos C.A. (Maracaibo, Barquisimeto, Maracay y Barinas): reparación de hardware arcade, simuladores de carrera y equipos redemption; integración de billeteros digitales y validadores; modificación LED de mesas Airhockey; restauración de gabinetes (Ultra Street Fighter IV ACE, Transformers Human Alliance) y verificación de tierras físicas, relés y seguridad eléctrica.
 - Diagnóstico electrónico a nivel de componentes, soldadura de tarjetas madre y recuperación de fuentes de poder conmutadas.
 - Instalación integral de sistemas CCTV, cableado estructurado y soporte técnico PC/Mac para clientes comerciales.
-
-### Supervisor de Área de Desarrollo Tecnológico y Soporte IT — Epol Spa
-- Periodo: May 2019 – Jun 2021 | Ubicación: Iquique, Tarapacá, Chile
-- Proyecto destacado — Copiloto Virtual (http://www.copilotovirtual.cl): líder técnico en el diseño, programación y despliegue de una solución integral de hardware y software enfocada en seguridad vial, integrando alertas por voz automatizadas mediante lógica de geocercas en la plataforma Wialon.
-- Administración y monitoreo de flotas y maquinaria pesada en Wialon, creación de geocercas inteligentes y optimización de rutas.
-- Configuración, instalación y mantenimiento preventivo/correctivo de hardware GPS, control de inventarios y soporte técnico nivel 1 y 2 a clientes internacionales.
 
 ### Técnico de Soporte IT y Operaciones — Game Time Inc.
 - Periodo: Oct 2016 – Jul 2017 | Ubicación: Ciudad de Panamá, Panamá
@@ -44,12 +39,12 @@ Técnico Especialista en Electrónica y Telecomunicaciones con más de 15 años 
 - Unidad Educativa Andrés Bello — Bachiller en Ciencias (Jul 2001 – Jun 2005, Maracaibo, Venezuela).
 
 ## Habilidades Técnicas
-- Hardware Arcade: Restauración de cabinas y simuladores, arneses JAMMA, validadores/billeteros digitales, calibración CRT/LCD.
-- Electrónica: Diagnóstico a nivel de componentes, soldadura de motherboards/PCB, fuentes conmutadas, tierras físicas y seguridad eléctrica.
-- Telemetría & GPS: Plataforma Wialon, geocercas inteligentes, alertas por voz (Copiloto Virtual), configuración e instalación de rastreadores GPS, gestión de flotas.
-- Soporte IT & Redes: Diagnóstico y mantenimiento PC/Mac, sistemas operativos, cableado estructurado, redes de sala, instalación de CCTV, control de inventarios.
-- Consultoría IA: Aplicación práctica de herramientas de inteligencia artificial para resolver problemas concretos, optimizar tareas y adaptar soluciones a las necesidades del cliente.
-- Desarrollo de Software Personalizado: Sistemas KDS (pantallas de cocina) y software a medida para negocios de comida, adaptables a comercios y otros rubros según requerimientos operativos.
+- Hardware Arcade: Restauración de cabinas y simuladores, arneses JAMMA, mantenimiento de salas.
+- Electrónica & Soldadura: Diagnóstico a nivel de componentes, soldadura de motherboards/PCB, fuentes conmutadas.
+- Validadores, LED & Monitores: Billeteros y validadores digitales, modificación LED de mesas Airhockey, calibración CRT/LCD, tierras físicas y seguridad eléctrica.
+- Soporte IT, Redes & CCTV: Diagnóstico y mantenimiento PC/Mac, sistemas operativos, cableado estructurado, redes de sala e instalación CCTV.
+- Consultoría IA: Aplicación práctica de herramientas de inteligencia artificial para resolver problemas concretos y optimizar tareas.
+- Desarrollo de Software Personalizado: Sistemas KDS (pantallas de cocina) y software a medida para negocios de comida, adaptables a comercios y otros rubros.
 
 ## Idiomas
 - Español: Nativo
